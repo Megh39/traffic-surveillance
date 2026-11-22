@@ -1,30 +1,54 @@
+# Python environments and generated files
 .venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+
+# Local data and secrets
 data/
 .env
 
+# Runtime artifacts
 runs/
 logs/
 
+# Model and engine files
 *.pt
 *.onnx
 *.engine
 
+# Generated evaluation artifacts
 evaluation/reports/*.json
+evaluation/anpr_debug/
+evaluation/anpr_localizer_v2/
+evaluation/anpr_localizer_v3/
+evaluation/localizer_v4_baseline/
+evaluation/localizer_v5a/
+evaluation/localizer_v5b/
+evaluation/localizer_v6b/
+evaluation/localizer_v6c/
+evaluation/localizer_v6d/
+evaluation/localizer_v6e/
+evaluation/localizer_v6f/
+evaluation/localizer_v6g_diagnostics/
+evaluation/localizer_v6h/
+evaluation/overnight_anpr/
+evaluation/reports/anpr_localizer/
 
+# Protected detector evaluation dataset
+evaluation/reports/detector_dataset/
+
+# Generated pipeline outputs and uploaded videos
+outputs/
+
+# Protected local media
+processed_h264.mp4
+
+# Local test images
+test_images/
+
+# IDE and operating-system files
 .vscode/
 .idea/
-
 Thumbs.db
-
-# Generated evaluation artifacts
-# evaluation/reports/
-
-
-# Generated pipeline outputs
-outputs/*.mp4
-outputs/uploaded_videos/
-test_images/

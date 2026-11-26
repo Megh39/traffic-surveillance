@@ -35,6 +35,7 @@ evaluation/localizer_v6g_diagnostics/
 evaluation/localizer_v6h/
 evaluation/overnight_anpr/
 evaluation/reports/anpr_localizer/
+evaluation/npds_v2_overnight
 
 # Protected detector evaluation dataset
 evaluation/reports/detector_dataset/

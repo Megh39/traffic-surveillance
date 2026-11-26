@@ -1,0 +1,110 @@
+{
+  "model_repo": "Koushim/yolov8-license-plate-detection",
+  "model_card": "https://huggingface.co/Koushim/yolov8-license-plate-detection",
+  "model_file": "best.pt",
+  "model_card_license": "MIT (verify upstream model/data provenance before redistribution)",
+  "device": "0",
+  "imgsz": 640,
+  "confidence_thresholds": [
+    0.4
+  ],
+  "iou_thresholds": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "images_available": 802,
+  "images_processed": 802,
+  "unreadable_images": 0,
+  "inference_failed_images": 0,
+  "v6f_total_inference_seconds": 3.639,
+  "yolo_total_inference_seconds": 27.467,
+  "failed_images": [],
+  "results": [
+    {
+      "method": "V6-F",
+      "iou_threshold": 0.25,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 753,
+      "tp": 248,
+      "fp": 505,
+      "fn": 604,
+      "precision": 0.3293492695883134,
+      "recall": 0.29107981220657275,
+      "f1": 0.30903426791277255,
+      "mean_inference_ms_per_image": 4.537264089747242
+    },
+    {
+      "method": "V6-F",
+      "iou_threshold": 0.5,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 753,
+      "tp": 212,
+      "fp": 541,
+      "fn": 640,
+      "precision": 0.2815405046480744,
+      "recall": 0.24882629107981222,
+      "f1": 0.2641744548286605,
+      "mean_inference_ms_per_image": 4.537264089747242
+    },
+    {
+      "method": "V6-F",
+      "iou_threshold": 0.75,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 753,
+      "tp": 87,
+      "fp": 666,
+      "fn": 765,
+      "precision": 0.11553784860557768,
+      "recall": 0.10211267605633803,
+      "f1": 0.10841121495327104,
+      "mean_inference_ms_per_image": 4.537264089747242
+    },
+    {
+      "method": "YOLOv8n_conf_0.40",
+      "iou_threshold": 0.25,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 605,
+      "tp": 495,
+      "fp": 110,
+      "fn": 357,
+      "precision": 0.8181818181818182,
+      "recall": 0.5809859154929577,
+      "f1": 0.6794783802333563,
+      "mean_inference_ms_per_image": 34.248517705760655
+    },
+    {
+      "method": "YOLOv8n_conf_0.40",
+      "iou_threshold": 0.5,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 605,
+      "tp": 487,
+      "fp": 118,
+      "fn": 365,
+      "precision": 0.8049586776859504,
+      "recall": 0.5715962441314554,
+      "f1": 0.6684969114619079,
+      "mean_inference_ms_per_image": 34.248517705760655
+    },
+    {
+      "method": "YOLOv8n_conf_0.40",
+      "iou_threshold": 0.75,
+      "images_processed": 802,
+      "ground_truth": 852,
+      "predictions": 605,
+      "tp": 292,
+      "fp": 313,
+      "fn": 560,
+      "precision": 0.4826446280991736,
+      "recall": 0.3427230046948357,
+      "f1": 0.40082361015785867,
+      "mean_inference_ms_per_image": 34.248517705760655
+    }
+  ],
+  "important_note": "The pretrained model card does not document a sufficiently detailed training-data breakdown or independent NPDS result. These are this project's measured results; do not quote the model card as benchmark proof."
+}

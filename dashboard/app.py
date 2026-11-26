@@ -318,8 +318,8 @@ if completed_runs:
         )
         selected_run_id = run_options[selected_label]
 
-tab_process, tab_analytics, tab_tracks, tab_reid, tab_history = st.tabs(
-    ["Process video", "Analytics", "Vehicle tracks", "Vehicle Re-ID", "History"]
+tab_process, tab_analytics, tab_tracks, tab_plates, tab_reid, tab_history = st.tabs(
+    ["Process video", "Analytics", "Vehicle tracks", "Plate recognition", "Vehicle Re-ID", "History"]
 )
 
 # =========================================================
@@ -674,7 +674,59 @@ with tab_tracks:
         st.info("No track records for this run.")
 
 # ---------------------------------------------------------
-# TAB 4: VEHICLE RE-IDENTIFICATION
+# ---------------------------------------------------------
+# TAB 4: PLATE RECOGNITION
+# ---------------------------------------------------------
+
+with tab_plates:
+    st.subheader("Automatic Number Plate Recognition")
+    st.write(
+        "The table shows the most frequently accepted OCR string per vehicle "
+        "track. OCR confidence is a model score, not verified plate accuracy."
+    )
+
+    if not completed_runs:
+        st.info(NO_RUN_MESSAGE)
+    elif selected_run_id is None:
+        st.info("Select a completed processing run in the sidebar.")
+    else:
+        try:
+            plate_payload = fetch_api(
+                "/analytics/plates",
+                api_url,
+                params={"run_id": str(selected_run_id)},
+            )
+            plate_records = plate_payload.get("data", [])
+            plate_df = pd.DataFrame(plate_records)
+            if not plate_df.empty:
+                a, b = st.columns(2)
+                a.metric("Tracks with OCR readings", fmt_int(len(plate_df)))
+                b.metric(
+                    "Accepted OCR observations",
+                    fmt_int(plate_df["reading_count"].sum()),
+                )
+                st.dataframe(
+                    plate_df,
+                    use_container_width=True,
+                    hide_index=True,
+                    height=480,
+                )
+                st.download_button(
+                    "Download plate results as CSV",
+                    data=plate_df.to_csv(index=False).encode("utf-8"),
+                    file_name="anpr_plate_results.csv",
+                    mime="text/csv",
+                )
+            else:
+                st.info("No accepted OCR readings were stored for this run.")
+        except requests.RequestException as exc:
+            st.warning(
+                "Plate results are unavailable. Apply the ANPR integration and "
+                "initialize the plate_observations database table first."
+            )
+            st.code(str(exc))
+
+# TAB 5: VEHICLE RE-IDENTIFICATION
 # ---------------------------------------------------------
 
 with tab_reid:
@@ -775,7 +827,7 @@ with tab_reid:
         st.info("No ReID records are available for this run.")
 
 # ---------------------------------------------------------
-# TAB 5: HISTORY
+# TAB 6: HISTORY
 # ---------------------------------------------------------
 
 with tab_history:

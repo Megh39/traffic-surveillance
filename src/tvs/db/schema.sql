@@ -107,3 +107,39 @@ CREATE INDEX IF NOT EXISTS idx_track_points_track
 
 CREATE INDEX IF NOT EXISTS idx_track_points_frame
     ON track_points(frame_id);
+
+-- ANPR: frame-level plate detections and sampled OCR observations.
+CREATE TABLE IF NOT EXISTS plate_observations (
+    plate_observation_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    run_id UUID NOT NULL
+        REFERENCES processing_runs(run_id) ON DELETE CASCADE,
+    track_id BIGINT
+        REFERENCES vehicle_tracks(track_id) ON DELETE SET NULL,
+    published_track_id INTEGER,
+    frame_id BIGINT NOT NULL,
+    elapsed_seconds DOUBLE PRECISION NOT NULL,
+    bbox_x DOUBLE PRECISION NOT NULL,
+    bbox_y DOUBLE PRECISION NOT NULL,
+    bbox_width DOUBLE PRECISION NOT NULL,
+    bbox_height DOUBLE PRECISION NOT NULL,
+    detector_confidence DOUBLE PRECISION NOT NULL,
+    plate_text TEXT NOT NULL DEFAULT '',
+    ocr_confidence DOUBLE PRECISION NOT NULL DEFAULT 0,
+    ocr_performed BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (frame_id >= 0),
+    CHECK (elapsed_seconds >= 0),
+    CHECK (bbox_width >= 0 AND bbox_height >= 0),
+    CHECK (detector_confidence BETWEEN 0 AND 1),
+    CHECK (ocr_confidence BETWEEN 0 AND 1),
+    CHECK (published_track_id IS NULL OR published_track_id > 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_plate_observations_run
+    ON plate_observations(run_id);
+CREATE INDEX IF NOT EXISTS idx_plate_observations_track
+    ON plate_observations(track_id);
+CREATE INDEX IF NOT EXISTS idx_plate_observations_run_frame
+    ON plate_observations(run_id, frame_id);
+CREATE INDEX IF NOT EXISTS idx_plate_observations_text
+    ON plate_observations(plate_text);

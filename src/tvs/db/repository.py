@@ -216,6 +216,66 @@ class TrafficRepository:
 
         return len(point_rows)
 
+    def save_plate_observations_batch(self, run_id: UUID, plate_rows) -> int:
+        """Persist frame-level ANPR results, resolving published IDs to DB IDs."""
+        if not plate_rows:
+            return 0
+
+        published_ids = {
+            int(row["published_track_id"])
+            for row in plate_rows
+            if row.get("published_track_id") is not None
+        }
+        track_ids = {}
+
+        with self.connection.transaction():
+            with self.connection.cursor() as cursor:
+                if published_ids:
+                    cursor.execute(
+                        """
+                        SELECT published_track_id, track_id
+                        FROM vehicle_tracks
+                        WHERE run_id = %s
+                          AND published_track_id = ANY(%s)
+                        """,
+                        (run_id, list(published_ids)),
+                    )
+                    track_ids = dict(cursor.fetchall())
+
+                prepared = []
+                for row in plate_rows:
+                    x, y, width, height = row["bbox"]
+                    published_id = row.get("published_track_id")
+                    prepared.append((
+                        run_id,
+                        track_ids.get(int(published_id)) if published_id is not None else None,
+                        int(published_id) if published_id is not None else None,
+                        int(row["frame_id"]),
+                        float(row["elapsed_seconds"]),
+                        float(x), float(y), float(width), float(height),
+                        float(row["detector_confidence"]),
+                        str(row.get("plate_text") or ""),
+                        float(row.get("ocr_confidence") or 0.0),
+                        bool(row.get("ocr_performed", False)),
+                    ))
+
+                for offset in range(0, len(prepared), 500):
+                    chunk = prepared[offset:offset + 500]
+                    sql = """
+                        INSERT INTO plate_observations (
+                            run_id, track_id, published_track_id,
+                            frame_id, elapsed_seconds,
+                            bbox_x, bbox_y, bbox_width, bbox_height,
+                            detector_confidence, plate_text,
+                            ocr_confidence, ocr_performed
+                        )
+                        VALUES
+                    """ + self._values_sql(len(chunk), 13)
+                    params = [value for row in chunk for value in row]
+                    cursor.execute(sql, params)
+
+        return len(prepared)
+
     def save_observations(self, run_id: UUID, frame, observations) -> int:
         # Retain the original method for callers outside the upload pipeline.
         return self.save_observations_batch(run_id, [(frame, observations)])

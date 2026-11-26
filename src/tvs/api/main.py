@@ -235,6 +235,64 @@ def reid_analytics(run_id: Optional[UUID] = None):
         analytics.close()
 
 
+@app.get("/analytics/plates")
+def plates(
+    run_id: Optional[UUID] = None,
+    limit: int = Query(default=500, ge=1, le=5000),
+):
+    """Return the highest-vote OCR string for each published vehicle track."""
+    analytics = TrafficAnalytics()
+    try:
+        run = _resolve_run(analytics, run_id)
+        with analytics.connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(
+                """
+                WITH votes AS (
+                    SELECT
+                        published_track_id,
+                        plate_text,
+                        COUNT(*) AS reading_count,
+                        AVG(ocr_confidence) AS mean_ocr_confidence,
+                        MAX(ocr_confidence) AS max_ocr_confidence,
+                        ROW_NUMBER() OVER (
+                            PARTITION BY published_track_id
+                            ORDER BY COUNT(*) DESC,
+                                     AVG(ocr_confidence) DESC,
+                                     MAX(ocr_confidence) DESC
+                        ) AS vote_rank
+                    FROM plate_observations
+                    WHERE run_id = %s
+                      AND published_track_id IS NOT NULL
+                      AND plate_text <> ''
+                    GROUP BY published_track_id, plate_text
+                )
+                SELECT
+                    vt.published_track_id,
+                    vt.vehicle_type,
+                    votes.plate_text,
+                    votes.reading_count,
+                    votes.mean_ocr_confidence,
+                    votes.max_ocr_confidence
+                FROM votes
+                JOIN vehicle_tracks AS vt
+                  ON vt.run_id = %s
+                 AND vt.published_track_id = votes.published_track_id
+                WHERE votes.vote_rank = 1
+                ORDER BY vt.published_track_id
+                LIMIT %s
+                """,
+                (run["run_id"], run["run_id"], limit),
+            )
+            records = cursor.fetchall()
+        return jsonable_encoder({
+            "run_id": run["run_id"],
+            "count": len(records),
+            "data": records,
+        })
+    finally:
+        analytics.close()
+
+
 @app.get("/analytics/runs")
 def runs(limit: int = Query(default=20, ge=1, le=100)):
     analytics = TrafficAnalytics()

@@ -38,7 +38,7 @@ evaluation/reports/anpr_localizer/
 evaluation/npds_v2_overnight
 
 # Protected detector evaluation dataset
-evaluation/reports/detector_dataset/
+evaluation/reports/detector_dataset/s
 
 # Generated pipeline outputs and uploaded videos
 outputs/
@@ -53,3 +53,4 @@ test_images/
 .vscode/
 .idea/
 Thumbs.db
+.bak

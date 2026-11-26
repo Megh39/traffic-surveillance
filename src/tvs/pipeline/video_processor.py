@@ -13,6 +13,7 @@ from src.tvs.db.repository import TrafficRepository
 from src.tvs.perception.detector import DetectorConfig, VehicleDetector
 from src.tvs.perception.renderer import TrackRenderer
 from src.tvs.perception.tracker import Tracker, TrackerConfig
+from src.tvs.perception.anpr import ANPRProcessor
 
 from src.tvs.pipeline.reid_integration import (
     build_reid_collector,
@@ -73,6 +74,7 @@ def process_video(
     tracker = Tracker(tracker_config)
     renderer = TrackRenderer(trail_length=30, box_thickness=2, trail_thickness=2)
     repository = TrafficRepository()
+    anpr = ANPRProcessor.from_environment()
     reid_collector = build_reid_collector(PROJECT_ROOT)
     reid_result = {
         "persisted_descriptors": 0,
@@ -85,6 +87,11 @@ def process_video(
     writer = None
     run_id: UUID | None = None
     pending = []
+    pending_plate = []
+    total_plate_rows = 0
+    total_plate_detections = 0
+    total_accepted_ocr = 0
+    total_associated_plates = 0
 
     frames_processed = 0
     total_detections = 0
@@ -105,18 +112,28 @@ def process_video(
         "opencv_writing_seconds": 0.0,
         "h264_encoding_seconds": 0.0,
         "reid_persistence_seconds": 0.0,
+        "anpr_seconds": 0.0,
     }
 
     started_at = time.perf_counter()
 
     def flush_batch():
-        nonlocal published_observations
+        nonlocal published_observations, total_plate_rows
         if not pending:
             return
         batch_started = time.perf_counter()
         saved = repository.save_observations_batch(run_id, pending)
         stage_timings["database_seconds"] += time.perf_counter() - batch_started
         published_observations += saved
+        if pending_plate:
+            plate_started = time.perf_counter()
+            total_plate_rows += repository.save_plate_observations_batch(
+                run_id, pending_plate
+            )
+            stage_timings['database_seconds'] += (
+                time.perf_counter() - plate_started
+            )
+            pending_plate.clear()
         pending.clear()
 
     try:
@@ -161,6 +178,19 @@ def process_video(
 
             stage_started = time.perf_counter()
             observations = tracker.update(detections, frame)
+            plate_annotations = []
+            if anpr is not None:
+                anpr_started = time.perf_counter()
+                plate_rows, plate_annotations, anpr_stats = anpr.process(
+                    frame, observations
+                )
+                pending_plate.extend(plate_rows)
+                total_plate_detections += anpr_stats['plate_detections']
+                total_accepted_ocr += anpr_stats['accepted_ocr_readings']
+                total_associated_plates += anpr_stats['associated_plate_detections']
+                stage_timings['anpr_seconds'] += (
+                    time.perf_counter() - anpr_started
+                )
             for observation in observations:
                 reid_collector.add(frame, observation)
             stage_timings["tracking_seconds"] += time.perf_counter() - stage_started
@@ -181,6 +211,10 @@ def process_video(
 
             stage_started = time.perf_counter()
             annotated_frame = renderer.render(frame, observations)
+            if anpr is not None:
+                ANPRProcessor.draw_annotations(
+                    annotated_frame, plate_annotations
+                )
             stage_timings["rendering_seconds"] += time.perf_counter() - stage_started
 
             stage_started = time.perf_counter()
@@ -248,6 +282,13 @@ def process_video(
             "average_inference_ms": round(average_inference_ms, 2),
             "stage_timings_seconds": {
                 key: round(value, 3) for key, value in stage_timings.items()
+            },
+            "anpr": {
+                "enabled": anpr is not None,
+                "plate_observations_saved": total_plate_rows,
+                "plate_detections": total_plate_detections,
+                "accepted_ocr_readings": total_accepted_ocr,
+                "associated_plate_detections": total_associated_plates,
             },
             "reid": {
                 "persisted_descriptors": reid_result["persisted_descriptors"],

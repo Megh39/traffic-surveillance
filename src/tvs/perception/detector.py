@@ -1,5 +1,6 @@
-﻿
+
 from dataclasses import dataclass
+from threading import Lock
 from pathlib import Path
 from time import perf_counter
 
@@ -210,7 +211,7 @@ class VehicleDetector:
             conf=self.config.confidence_threshold,
             iou=self.config.iou_threshold,
             device=device,
-            quantize=16 if use_half else 32,
+            half=use_half,
             agnostic_nms=self.config.class_agnostic_nms,
             verbose=False,
         )
@@ -236,48 +237,20 @@ class VehicleDetector:
         failed_image_size: int,
     ):
         """
-        Recover from CUDA OOM using reduced CUDA resolution,
-        followed by CPU inference.
+        Recover from CUDA OOM by permanently moving this worker to CPU.
+
+        Retrying CUDA after an allocator failure made a batch fail repeatedly
+        on some Windows drivers.  A processing worker stays on CPU for the
+        rest of its lifetime once an OOM occurs; restarting the worker is the
+        explicit way to attempt GPU processing again.
         """
-        print("CUDA out of memory. Clearing GPU cache.")
+        print("CUDA out of memory. Switching this worker to CPU.")
+        try:
+            torch.cuda.empty_cache()
+        except Exception as exc:
+            print(f"Could not clear CUDA cache after OOM: {exc}")
 
-        torch.cuda.empty_cache()
-
-        reduced_size = max(160, failed_image_size // 2)
-
-        # First fallback: retry CUDA with reduced resolution.
-        if reduced_size < failed_image_size:
-            print(
-                f"Retrying CUDA inference at "
-                f"{reduced_size}x{reduced_size}."
-            )
-
-            try:
-                results = self._run_prediction(
-                    frame,
-                    device="0",
-                    image_size=reduced_size,
-                )
-
-                self.effective_image_size = reduced_size
-                self.last_inference_device = "0"
-                self.last_inference_image_size = reduced_size
-
-                print(
-                    f"CUDA fallback successful at "
-                    f"{reduced_size}x{reduced_size}."
-                )
-
-                return results
-
-            except Exception as exc:
-                print(
-                    f"Reduced-resolution CUDA inference failed: {exc}"
-                )
-                torch.cuda.empty_cache()
-
-        # Second fallback: use CPU with FP32.
-        cpu_size = reduced_size
+        cpu_size = max(160, failed_image_size // 2)
 
         print(
             f"Falling back to CPU inference at "
@@ -314,6 +287,7 @@ class VehicleDetector:
                     )
 
         return None
+
 
     def detect(self, frame: Frame) -> list[Detection]:
         """
@@ -468,3 +442,18 @@ class VehicleDetector:
             if detection.confidence
             >= self.config.publish_confidence_threshold
         ]
+
+
+_detector_cache: dict[Path, VehicleDetector] = {}
+_detector_cache_lock = Lock()
+
+
+def get_cached_vehicle_detector(config: DetectorConfig) -> VehicleDetector:
+    """Load one detector per immutable config path for a worker process."""
+    key = config.weights_path
+    with _detector_cache_lock:
+        detector = _detector_cache.get(key)
+        if detector is None:
+            detector = VehicleDetector(config)
+            _detector_cache[key] = detector
+        return detector

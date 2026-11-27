@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from threading import Lock
 from typing import Any
 
 import cv2
@@ -10,6 +11,8 @@ import numpy as np
 PLATE_MODEL_REPO = "Koushim/yolov8-license-plate-detection"
 PLATE_MODEL_FILE = "best.pt"
 PLATE_NMS_IOU = 0.50
+_anpr_runtime: tuple[Any, str, Any, str] | None = None
+_anpr_runtime_lock = Lock()
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +65,19 @@ def create_ocr():
     except (TypeError, ValueError):
         engine = PaddleOCR(use_angle_cls=False, lang='en', use_gpu=False, show_log=False)
         return (engine, 'v2')
+
+
+def get_cached_anpr_runtime(plate_device: str) -> tuple[Any, str, Any, str]:
+    """Load detector and OCR once per process; sessions keep per-track state."""
+    global _anpr_runtime
+    with _anpr_runtime_lock:
+        if _anpr_runtime is None:
+            plate_model, resolved_device = load_plate_detector(plate_device)
+            ocr_engine, ocr_api = create_ocr()
+            _anpr_runtime = (
+                plate_model, resolved_device, ocr_engine, ocr_api
+            )
+        return _anpr_runtime
 
 def clean_plate_text(value: str) -> str:
     return ''.join((char for char in value.upper() if 'A' <= char <= 'Z' or '0' <= char <= '9'))
@@ -160,6 +176,7 @@ class ANPRProcessor:
         plate_device: str = "cpu",
         plate_confidence: float = 0.40,
         image_size: int = 640,
+        detection_every: int = 2,
         ocr_every: int = 3,
         min_ocr_confidence: float = 0.25,
     ):
@@ -169,15 +186,22 @@ class ANPRProcessor:
             raise ValueError("image_size must be at least 160")
         if ocr_every < 1:
             raise ValueError("ocr_every must be at least 1")
+        if detection_every < 1:
+            raise ValueError("detection_every must be at least 1")
         if not 0.0 <= min_ocr_confidence <= 1.0:
             raise ValueError("min_ocr_confidence must be between 0 and 1")
 
         self.plate_confidence = plate_confidence
         self.image_size = image_size
+        self.detection_every = detection_every
         self.ocr_every = ocr_every
         self.min_ocr_confidence = min_ocr_confidence
-        self.plate_model, self.plate_device = load_plate_detector(plate_device)
-        self.ocr_engine, self.ocr_api = create_ocr()
+        (
+            self.plate_model,
+            self.plate_device,
+            self.ocr_engine,
+            self.ocr_api,
+        ) = get_cached_anpr_runtime(plate_device)
         self.last_text_by_track: dict[int, tuple[str, float]] = {}
 
     @classmethod
@@ -190,6 +214,7 @@ class ANPRProcessor:
             plate_device=os.getenv("TVS_ANPR_PLATE_DEVICE", "cpu"),
             plate_confidence=float(os.getenv("TVS_ANPR_PLATE_CONFIDENCE", "0.40")),
             image_size=int(os.getenv("TVS_ANPR_IMAGE_SIZE", "640")),
+            detection_every=int(os.getenv("TVS_ANPR_DETECTION_EVERY", "2")),
             ocr_every=int(os.getenv("TVS_ANPR_OCR_EVERY", "3")),
             min_ocr_confidence=float(os.getenv("TVS_ANPR_MIN_OCR_CONFIDENCE", "0.25")),
         )
@@ -212,6 +237,12 @@ class ANPRProcessor:
 
     def process(self, frame, observations):
         """Return database rows, drawing records and per-frame counters."""
+        if (frame.frame_id - 1) % self.detection_every != 0:
+            return [], [], {
+                "plate_detections": 0,
+                "accepted_ocr_readings": 0,
+                "associated_plate_detections": 0,
+            }
         detections = detect_plates(
             self.plate_model,
             frame.image,
@@ -219,7 +250,8 @@ class ANPRProcessor:
             self.plate_confidence,
             self.image_size,
         )
-        perform_ocr = ((frame.frame_id - 1) % self.ocr_every) == 0
+        sampled_frame_index = (frame.frame_id - 1) // self.detection_every
+        perform_ocr = (sampled_frame_index % self.ocr_every) == 0
         rows = []
         drawings = []
         accepted = 0

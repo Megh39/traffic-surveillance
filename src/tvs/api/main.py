@@ -9,6 +9,7 @@ from src.tvs.db.analytics import TrafficAnalytics
 
 import logging
 from pathlib import Path
+from threading import Lock
 from uuid import uuid4
 
 from fastapi import UploadFile, File
@@ -40,6 +41,10 @@ ALLOWED_VIDEO_EXTENSIONS = {
 }
 
 logger = logging.getLogger(__name__)
+# Ultralytics/Paddle model instances are process-wide and not safe to drive
+# concurrently on a small GPU. Queue requests in this single-worker API rather
+# than allowing simultaneous jobs to exhaust VRAM.
+PROCESSING_LOCK = Lock()
 
 
 def _resolve_run(analytics, run_id: Optional[UUID] = None):
@@ -366,11 +371,12 @@ def upload_and_process_video(file: UploadFile = File(...)):
 
         source = VideoFileSource(video_path=input_path)
 
-        result = process_video(
-            source=source,
-            output_path=output_path,
-            camera_id=camera_id,
-        )
+        with PROCESSING_LOCK:
+            result = process_video(
+                source=source,
+                output_path=output_path,
+                camera_id=camera_id,
+            )
 
         result.pop("output_path", None)
 

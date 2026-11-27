@@ -233,6 +233,7 @@ def evaluate_targets(targets, predictions, video_label):
             "ground_truth_normalized": gt_text,
             "annotation_source": target["annotation_source"],
             "ground_truth_annotation_frames": target["annotation_frames"],
+            "has_frame_annotations": target["has_frame_annotations"],
             "ground_truth_source_video_id": target["source_video_id"],
             "exact_text_found_in_any_track": int(bool(exact_predictions)),
             "exact_matching_track_ids": ";".join(exact_track_ids),
@@ -268,6 +269,7 @@ def main():
     summary_rows = []
     plate_rows = []
     target_evaluation_rows = []
+    session = requests.Session()
 
     for index, video_path in enumerate(videos, start=1):
         relative_path = video_path.relative_to(VIDEO_DIR)
@@ -288,37 +290,46 @@ def main():
             annotation_frames_total += annotation_frames
             annotation_sources.add(annotation_source)
 
-            # dataset_lp Name is the annotated target plate identity.
-            # Annotation CSV rows confirm its frame-level presence.
+            # dataset_lp Name is the clip target. Frame annotations are useful
+            # metadata, not a prerequisite for clip-level OCR evaluation.
             gt_plate = str(row.get("Name", "")).strip()
             gt_plate_norm = clean_plate(gt_plate)
-            if gt_plate_norm and annotation_frames > 0:
+            if gt_plate_norm:
                 targets.append({
                     "gt_plate": gt_plate,
                     "gt_plate_norm": gt_plate_norm,
                     "annotation_source": annotation_source,
                     "annotation_frames": annotation_frames,
+                    "has_frame_annotations": annotation_frames > 0,
                     "source_video_id": row.get("VideoID_norm", ""),
                 })
 
         try:
             with video_path.open("rb") as video_file:
-                response = requests.post(
+                response = session.post(
                     f"{API_URL}/videos/process",
                     files={"file": (video_path.name, video_file, "video/mp4")},
                     timeout=3600,
                 )
-            response.raise_for_status()
+            if not response.ok:
+                raise RuntimeError(
+                    f"API returned HTTP {response.status_code}: "
+                    f"{response.text[:2000]}"
+                )
             process_data = response.json()
             result = process_data["result"]
             run_id = result["run_id"]
 
-            plates_response = requests.get(
+            plates_response = session.get(
                 f"{API_URL}/analytics/plates",
                 params={"run_id": run_id, "limit": 5000},
                 timeout=60,
             )
-            plates_response.raise_for_status()
+            if not plates_response.ok:
+                raise RuntimeError(
+                    f"Plates API returned HTTP {plates_response.status_code}: "
+                    f"{plates_response.text[:2000]}"
+                )
             plates_data = plates_response.json()["data"]
 
             elapsed = round(time.perf_counter() - started, 2)
@@ -353,6 +364,9 @@ def main():
                 "targets_exactly_recognized": exact_count,
                 "clip_level_target_plate_recognition_rate": target_recognition_rate,
                 "ground_truth_annotation_frames": annotation_frames_total,
+                "ground_truth_targets_with_frame_annotations": sum(
+                    target["has_frame_annotations"] for target in targets
+                ),
                 "annotation_sources": ";".join(sorted(annotation_sources)),
                 "processing_seconds": elapsed,
                 "processing_fps": result.get("processing_fps"),
@@ -420,7 +434,8 @@ def main():
         "ground_truth_match_method", "ground_truth_targets",
         "targets_exactly_recognized",
         "clip_level_target_plate_recognition_rate",
-        "ground_truth_annotation_frames", "annotation_sources",
+        "ground_truth_annotation_frames",
+        "ground_truth_targets_with_frame_annotations", "annotation_sources",
         "processing_seconds", "processing_fps", "evaluation_note", "error",
     ]
     plate_fields = [
@@ -430,6 +445,7 @@ def main():
     target_fields = [
         "video", "ground_truth_plate", "ground_truth_normalized",
         "annotation_source", "ground_truth_annotation_frames",
+        "has_frame_annotations",
         "ground_truth_source_video_id", "exact_text_found_in_any_track",
         "exact_matching_track_ids", "ocr_tracks_returned",
     ]
@@ -449,7 +465,7 @@ def main():
         for row in summary_rows if row.get("status") == "completed"
     )
     exact = sum(
-        int(row.get("exact_plate_matches") or 0)
+        int(row.get("targets_exactly_recognized") or 0)
         for row in summary_rows if row.get("status") == "completed"
     )
 

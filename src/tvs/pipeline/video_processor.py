@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 import time
+import os
 from itertools import chain
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,10 @@ from uuid import UUID
 import cv2
 
 from src.tvs.db.repository import TrafficRepository
-from src.tvs.perception.detector import DetectorConfig, VehicleDetector
+from src.tvs.perception.detector import (
+    DetectorConfig,
+    get_cached_vehicle_detector,
+)
 from src.tvs.perception.renderer import TrackRenderer
 from src.tvs.perception.tracker import Tracker, TrackerConfig
 from src.tvs.perception.anpr import ANPRProcessor
@@ -69,13 +73,16 @@ def process_video(
     intermediate_path = output_path.with_name(f"{output_path.stem}.intermediate.mp4")
 
     detector_config = DetectorConfig.from_yaml(DETECTOR_CONFIG, PROJECT_ROOT)
-    detector = VehicleDetector(detector_config)
+    detector = get_cached_vehicle_detector(detector_config)
     tracker_config = TrackerConfig.from_yaml(TRACKER_CONFIG)
     tracker = Tracker(tracker_config)
     renderer = TrackRenderer(trail_length=30, box_thickness=2, trail_thickness=2)
     repository = TrafficRepository()
     anpr = ANPRProcessor.from_environment()
-    reid_collector = build_reid_collector(PROJECT_ROOT)
+    reid_enabled = os.getenv("TVS_REID_ENABLED", "1").strip().lower() not in {
+        "0", "false", "no", "off"
+    }
+    reid_collector = build_reid_collector(PROJECT_ROOT) if reid_enabled else None
     reid_result = {
         "persisted_descriptors": 0,
         "created_new_identities": 0,
@@ -191,8 +198,9 @@ def process_video(
                 stage_timings['anpr_seconds'] += (
                     time.perf_counter() - anpr_started
                 )
-            for observation in observations:
-                reid_collector.add(frame, observation)
+            if reid_collector is not None:
+                for observation in observations:
+                    reid_collector.add(frame, observation)
             stage_timings["tracking_seconds"] += time.perf_counter() - stage_started
 
             pending.append((frame, observations))
@@ -228,13 +236,16 @@ def process_video(
             total_publishable_detections += len(publishable)
 
         flush_batch()
-        reid_started = time.perf_counter()
-        reid_result = persist_completed_run_reid(
-            repository=repository,
-            run_id=run_id,
-            collector=reid_collector,
-        )
-        stage_timings["reid_persistence_seconds"] = time.perf_counter() - reid_started
+        if reid_collector is not None:
+            reid_started = time.perf_counter()
+            reid_result = persist_completed_run_reid(
+                repository=repository,
+                run_id=run_id,
+                collector=reid_collector,
+            )
+            stage_timings["reid_persistence_seconds"] = (
+                time.perf_counter() - reid_started
+            )
 
         writer.release()
         writer = None

@@ -199,7 +199,8 @@ st.markdown(
 
 @st.cache_data(ttl=15)
 def fetch_api(endpoint, base_url, params=None):
-    api_token = os.getenv("TVS_API_TOKEN")
+    api_token = os.getenv("TVS_API_TOKEN", "").strip()
+
 
     headers = {
         "Authorization": f"Bearer {api_token}"
@@ -383,7 +384,7 @@ with tab_process:
                         }
 
                        
-                        api_token = os.getenv("TVS_API_TOKEN")
+                        api_token = os.getenv("TVS_API_TOKEN", "").strip()
 
                         headers = {
                             "Authorization": f"Bearer {api_token}"
@@ -500,10 +501,28 @@ with tab_process:
             video_url = f"{api_url}/videos/{upload_id}/output"
 
             video_col, _ = st.columns([3, 1])
+            
             with video_col:
-                st.video(video_url)
+                api_token = os.getenv("TVS_API_TOKEN", "").strip()
+                headers = {"Authorization": f"Bearer {api_token}"}
 
-            st.markdown(f"[Open or download the processed video]({video_url})")
+                video_response = requests.get(
+                    video_url,
+                    headers=headers,
+                    timeout=(15, 1800),
+                )
+
+                video_response.raise_for_status()
+
+                st.video(video_response.content, format="video/mp4")
+
+                st.download_button(
+                    label="Download processed video",
+                    data=video_response.content,
+                    file_name=f"processed_{upload_id}.mp4",
+                    mime="video/mp4",
+                )
+
 
 # =========================================================
 # ANALYTICS TABS (need a selected run)

@@ -290,12 +290,12 @@ def plates(
     run_id: Optional[UUID] = None,
     limit: int = Query(default=500, ge=1, le=5000),
 ):
-    """Return the highest-vote OCR string for each published vehicle track."""
+    """Return OCR plate results for tracked and untracked observations."""
     analytics = TrafficAnalytics()
     try:
         run = _resolve_run(analytics, run_id)
-        with analytics.connection.cursor(row_factory=dict_row) as cursor:
 
+        with analytics.connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute(
                 """
                 WITH tracked_votes AS (
@@ -333,8 +333,8 @@ def plates(
                 ),
                 untracked_results AS (
                     SELECT
-                        NULL AS published_track_id,
-                        'Untracked' AS vehicle_type,
+                        NULL::integer AS published_track_id,
+                        'Untracked'::text AS vehicle_type,
                         plate_text,
                         COUNT(*) AS reading_count,
                         AVG(ocr_confidence) AS mean_ocr_confidence,
@@ -345,19 +345,39 @@ def plates(
                       AND plate_text <> ''
                     GROUP BY plate_text
                 )
-                SELECT *
-                FROM (
-                    SELECT * FROM tracked_results
-                    UNION ALL
-                    SELECT * FROM untracked_results
-                ) AS all_results
+                SELECT
+                    published_track_id,
+                    vehicle_type,
+                    plate_text,
+                    reading_count,
+                    mean_ocr_confidence,
+                    max_ocr_confidence
+                FROM tracked_results
+
+                UNION ALL
+
+                SELECT
+                    published_track_id,
+                    vehicle_type,
+                    plate_text,
+                    reading_count,
+                    mean_ocr_confidence,
+                    max_ocr_confidence
+                FROM untracked_results
+
                 ORDER BY published_track_id NULLS LAST, plate_text
                 LIMIT %s
                 """,
-                (run["run_id"], run["run_id"], run["run_id"], limit),
+                (
+                    run["run_id"],
+                    run["run_id"],
+                    run["run_id"],
+                    limit,
+                ),
             )
 
             records = cursor.fetchall()
+
         return jsonable_encoder(
             {
                 "run_id": run["run_id"],

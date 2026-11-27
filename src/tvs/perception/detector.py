@@ -211,7 +211,7 @@ class VehicleDetector:
             conf=self.config.confidence_threshold,
             iou=self.config.iou_threshold,
             device=device,
-            half=use_half,
+            quantize=16 if use_half else None,
             agnostic_nms=self.config.class_agnostic_nms,
             verbose=False,
         )

@@ -1,5 +1,9 @@
 import os
+from dotenv import load_dotenv
+from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+load_dotenv(PROJECT_ROOT / ".env")
 os.environ["FLAGS_use_mkldnn"] = "0"
 os.environ["PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT"] = "0"
 from typing import Optional

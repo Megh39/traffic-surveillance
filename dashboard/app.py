@@ -4,9 +4,15 @@ import pandas as pd
 import requests
 import streamlit as st
 from pathlib import Path
+from dotenv import load_dotenv
+from pathlib import Path
+import os
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-video_path = PROJECT_ROOT / "processed_h264.mp4"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+load_dotenv(PROJECT_ROOT / ".env")
+api_token = os.getenv("TVS_API_TOKEN", "").strip()
+api_base_url = os.getenv("API_BASE_URL", "").rstrip("/")
 st.set_page_config(
     page_title="Traffic Surveillance Dashboard",
     page_icon="🚦",
@@ -196,15 +202,10 @@ st.markdown(
 # ---------------------------------------------------------
 
 
-
 @st.cache_data(ttl=15)
 def fetch_api(endpoint, base_url, params=None):
-    api_token = os.getenv("TVS_API_TOKEN", "").strip()
 
-
-    headers = {
-        "Authorization": f"Bearer {api_token}"
-    }
+    headers = {"Authorization": f"Bearer {api_token}"}
 
     response = requests.get(
         f"{base_url}{endpoint}",
@@ -214,6 +215,7 @@ def fetch_api(endpoint, base_url, params=None):
     )
     response.raise_for_status()
     return response.json()
+
 
 def fmt_int(value):
     try:
@@ -328,7 +330,14 @@ if completed_runs:
         selected_run_id = run_options[selected_label]
 
 tab_process, tab_analytics, tab_tracks, tab_plates, tab_reid, tab_history = st.tabs(
-    ["Process video", "Analytics", "Vehicle tracks", "Plate recognition", "Vehicle Re-ID", "History"]
+    [
+        "Process video",
+        "Analytics",
+        "Vehicle tracks",
+        "Plate recognition",
+        "Vehicle Re-ID",
+        "History",
+    ]
 )
 
 # =========================================================
@@ -383,12 +392,9 @@ with tab_process:
                             )
                         }
 
-                       
                         api_token = os.getenv("TVS_API_TOKEN", "").strip()
 
-                        headers = {
-                            "Authorization": f"Bearer {api_token}"
-                        }
+                        headers = {"Authorization": f"Bearer {api_token}"}
 
                         response = requests.post(
                             f"{api_url}/videos/process",
@@ -477,10 +483,18 @@ with tab_process:
         reid_result = result.get("reid", {})
         st.subheader("Re-Identification processing")
         r1, r2, r3, r4 = st.columns(4)
-        r1.metric("Descriptors stored", fmt_int(reid_result.get("persisted_descriptors", 0)))
-        r2.metric("New persistent IDs", fmt_int(reid_result.get("created_new_identities", 0)))
-        r3.metric("Cross-run candidates", fmt_int(reid_result.get("candidate_count", 0)))
-        r4.metric("Tracks skipped", fmt_int(reid_result.get("skipped_missing_track", 0)))
+        r1.metric(
+            "Descriptors stored", fmt_int(reid_result.get("persisted_descriptors", 0))
+        )
+        r2.metric(
+            "New persistent IDs", fmt_int(reid_result.get("created_new_identities", 0))
+        )
+        r3.metric(
+            "Cross-run candidates", fmt_int(reid_result.get("candidate_count", 0))
+        )
+        r4.metric(
+            "Tracks skipped", fmt_int(reid_result.get("skipped_missing_track", 0))
+        )
         st.caption(
             "Descriptors are visual feature vectors. A candidate is a possible "
             "cross-run match, not an automatically confirmed vehicle identity."
@@ -501,7 +515,7 @@ with tab_process:
             video_url = f"{api_url}/videos/{upload_id}/output"
 
             video_col, _ = st.columns([3, 1])
-            
+
             with video_col:
                 api_token = os.getenv("TVS_API_TOKEN", "").strip()
                 headers = {"Authorization": f"Bearer {api_token}"}
@@ -785,7 +799,9 @@ with tab_reid:
 
         a, b, c, d = st.columns(4)
         a.metric("Tracks in run", fmt_int(reid_summary.get("total_tracks", 0)))
-        b.metric("Descriptors stored", fmt_int(reid_summary.get("descriptors_stored", 0)))
+        b.metric(
+            "Descriptors stored", fmt_int(reid_summary.get("descriptors_stored", 0))
+        )
         c.metric("New persistent IDs", fmt_int(reid_summary.get("new_identities", 0)))
         d.metric("Candidate matches", fmt_int(reid_summary.get("candidate_matches", 0)))
 
@@ -793,14 +809,18 @@ with tab_reid:
         e.metric("Confirmed matches", fmt_int(reid_summary.get("confirmed_matches", 0)))
         f.metric("Pending", fmt_int(reid_summary.get("pending_identities", 0)))
         g.metric("Not processed", fmt_int(reid_summary.get("not_processed", 0)))
-        h.metric("Missing descriptors", fmt_int(reid_summary.get("descriptors_missing", 0)))
+        h.metric(
+            "Missing descriptors", fmt_int(reid_summary.get("descriptors_missing", 0))
+        )
 
         st.markdown("**Identity status distribution**")
         status_counts = reid_response.get("status_counts", {})
         if status_counts:
             status_df = pd.DataFrame(
-                [{"Status": key.replace("_", " ").title(), "Tracks": value}
-                 for key, value in status_counts.items()]
+                [
+                    {"Status": key.replace("_", " ").title(), "Tracks": value}
+                    for key, value in status_counts.items()
+                ]
             )
             st.dataframe(status_df, use_container_width=True, hide_index=True)
 
@@ -818,7 +838,9 @@ with tab_reid:
                 "candidate_vehicle_id",
                 "candidate_similarity",
             ]
-            display_columns = [column for column in display_columns if column in reid_df.columns]
+            display_columns = [
+                column for column in display_columns if column in reid_df.columns
+            ]
             view_df = reid_df[display_columns].copy()
 
             status_filter = st.multiselect(
@@ -828,7 +850,9 @@ with tab_reid:
             )
             view_df = view_df[view_df["match_status"].isin(status_filter)]
 
-            vehicle_types_filter = sorted(view_df["vehicle_type"].dropna().unique().tolist())
+            vehicle_types_filter = sorted(
+                view_df["vehicle_type"].dropna().unique().tolist()
+            )
             chosen_vehicle_types = st.multiselect(
                 "Filter vehicle type",
                 vehicle_types_filter,

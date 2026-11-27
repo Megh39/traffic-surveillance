@@ -1,7 +1,7 @@
 model:
   weights: yolo11n.pt
-  device: auto
-  half: true
+  device: cpu
+  half: false
 
 inference:
   image_size: 640

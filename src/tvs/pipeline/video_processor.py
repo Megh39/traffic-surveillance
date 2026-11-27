@@ -80,7 +80,10 @@ def process_video(
     repository = TrafficRepository()
     anpr = ANPRProcessor.from_environment()
     reid_enabled = os.getenv("TVS_REID_ENABLED", "1").strip().lower() not in {
-        "0", "false", "no", "off"
+        "0",
+        "false",
+        "no",
+        "off",
     }
     reid_collector = build_reid_collector(PROJECT_ROOT) if reid_enabled else None
     reid_result = {
@@ -137,11 +140,10 @@ def process_video(
             total_plate_rows += repository.save_plate_observations_batch(
                 run_id, pending_plate
             )
-            stage_timings['database_seconds'] += (
-                time.perf_counter() - plate_started
-            )
+            stage_timings["database_seconds"] += time.perf_counter() - plate_started
             pending_plate.clear()
         pending.clear()
+    frame_iterator = None
 
     try:
         repository.register_camera(camera_id)
@@ -192,12 +194,10 @@ def process_video(
                     frame, observations
                 )
                 pending_plate.extend(plate_rows)
-                total_plate_detections += anpr_stats['plate_detections']
-                total_accepted_ocr += anpr_stats['accepted_ocr_readings']
-                total_associated_plates += anpr_stats['associated_plate_detections']
-                stage_timings['anpr_seconds'] += (
-                    time.perf_counter() - anpr_started
-                )
+                total_plate_detections += anpr_stats["plate_detections"]
+                total_accepted_ocr += anpr_stats["accepted_ocr_readings"]
+                total_associated_plates += anpr_stats["associated_plate_detections"]
+                stage_timings["anpr_seconds"] += time.perf_counter() - anpr_started
             if reid_collector is not None:
                 for observation in observations:
                     reid_collector.add(frame, observation)
@@ -220,9 +220,7 @@ def process_video(
             stage_started = time.perf_counter()
             annotated_frame = renderer.render(frame, observations)
             if anpr is not None:
-                ANPRProcessor.draw_annotations(
-                    annotated_frame, plate_annotations
-                )
+                ANPRProcessor.draw_annotations(annotated_frame, plate_annotations)
             stage_timings["rendering_seconds"] += time.perf_counter() - stage_started
 
             stage_started = time.perf_counter()
@@ -320,9 +318,18 @@ def process_video(
             repository.fail_processing_run(run_id)
         raise
 
+    
     finally:
+        if frame_iterator is not None:
+            close_iterator = getattr(frame_iterator, "close", None)
+            if callable(close_iterator):
+                close_iterator()
+
         if writer is not None:
             writer.release()
+
         if intermediate_path.exists():
             intermediate_path.unlink(missing_ok=True)
+
         repository.close()
+

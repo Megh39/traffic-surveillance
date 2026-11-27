@@ -13,9 +13,9 @@ def load_environment(env_file: Path = ENV_FILE) -> None:
     """Load environment variables from the project's .env file."""
 
     if not env_file.is_file():
-        raise FileNotFoundError(
-            f"Environment file not found: {env_file}"
-        )
+        # Cloud platforms provide configuration through process environment
+        # variables rather than a checked-in .env file.
+        return
 
     with env_file.open("r", encoding="utf-8") as file:
         for raw_line in file:
@@ -70,4 +70,5 @@ def get_connection() -> psycopg.Connection:
         dbname=os.environ["POSTGRES_DB"],
         user=os.environ["POSTGRES_USER"],
         password=os.environ["POSTGRES_PASSWORD"],
+        sslmode=os.environ.get("POSTGRES_SSLMODE", "prefer"),
     )

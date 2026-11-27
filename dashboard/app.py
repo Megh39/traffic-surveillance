@@ -1,4 +1,5 @@
 import altair as alt
+import os
 import pandas as pd
 import requests
 import streamlit as st
@@ -248,7 +249,7 @@ with st.sidebar:
 
     api_url = st.text_input(
         "API base URL",
-        value="http://127.0.0.1:8000",
+        value=os.getenv("API_BASE_URL", "http://127.0.0.1:8000"),
     ).rstrip("/")
 
     if st.button("Refresh data", use_container_width=True):

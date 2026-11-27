@@ -196,16 +196,23 @@ st.markdown(
 # ---------------------------------------------------------
 
 
+
 @st.cache_data(ttl=15)
 def fetch_api(endpoint, base_url, params=None):
+    api_token = os.getenv("TVS_API_TOKEN")
+
+    headers = {
+        "Authorization": f"Bearer {api_token}"
+    }
+
     response = requests.get(
         f"{base_url}{endpoint}",
         params=params,
+        headers=headers,
         timeout=15,
     )
     response.raise_for_status()
     return response.json()
-
 
 def fmt_int(value):
     try:
@@ -375,11 +382,20 @@ with tab_process:
                             )
                         }
 
+                       
+                        api_token = os.getenv("TVS_API_TOKEN")
+
+                        headers = {
+                            "Authorization": f"Bearer {api_token}"
+                        }
+
                         response = requests.post(
                             f"{api_url}/videos/process",
                             files=files,
+                            headers=headers,
                             timeout=(15, 1800),
                         )
+
                         response.raise_for_status()
                         upload_result = response.json()
 

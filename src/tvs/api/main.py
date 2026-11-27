@@ -1,7 +1,23 @@
+import os
+
+os.environ["FLAGS_use_mkldnn"] = "0"
+os.environ["PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT"] = "0"
 from typing import Optional
 from uuid import UUID
 
-from fastapi import FastAPI, HTTPException, Query
+import os
+import secrets
+
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Query,
+    Depends,
+)
+from fastapi.security import (
+    HTTPBearer,
+    HTTPAuthorizationCredentials,
+)
 from fastapi.encoders import jsonable_encoder
 from psycopg.rows import dict_row
 
@@ -17,13 +33,41 @@ from fastapi.responses import FileResponse
 
 from src.tvs.ingestion.video_file import VideoFileSource
 from src.tvs.pipeline.video_processor import process_video
+API_TOKEN = os.getenv("TVS_API_TOKEN")
 
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def require_api_token(
+    credentials: HTTPAuthorizationCredentials | None = Depends(
+        bearer_scheme
+    ),
+):
+    if not API_TOKEN:
+        raise HTTPException(
+            status_code=503,
+            detail="API authentication is not configured.",
+        )
+
+    if (
+        credentials is None
+        or credentials.scheme.lower() != "bearer"
+        or not secrets.compare_digest(
+            credentials.credentials,
+            API_TOKEN,
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing API token.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 app = FastAPI(
     title="Traffic Surveillance API",
     description="Analytics API for the traffic video surveillance system.",
     version="1.0.0",
+    dependencies=[Depends(require_api_token)],
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 

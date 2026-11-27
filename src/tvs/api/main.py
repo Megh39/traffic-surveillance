@@ -33,15 +33,14 @@ from fastapi.responses import FileResponse
 
 from src.tvs.ingestion.video_file import VideoFileSource
 from src.tvs.pipeline.video_processor import process_video
+
 API_TOKEN = os.getenv("TVS_API_TOKEN")
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def require_api_token(
-    credentials: HTTPAuthorizationCredentials | None = Depends(
-        bearer_scheme
-    ),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ):
     if not API_TOKEN:
         raise HTTPException(
@@ -62,6 +61,8 @@ def require_api_token(
             detail="Invalid or missing API token.",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+
 app = FastAPI(
     title="Traffic Surveillance API",
     description="Analytics API for the traffic video surveillance system.",
@@ -294,9 +295,10 @@ def plates(
     try:
         run = _resolve_run(analytics, run_id)
         with analytics.connection.cursor(row_factory=dict_row) as cursor:
+
             cursor.execute(
                 """
-                WITH votes AS (
+                WITH tracked_votes AS (
                     SELECT
                         published_track_id,
                         plate_text,
@@ -314,30 +316,55 @@ def plates(
                       AND published_track_id IS NOT NULL
                       AND plate_text <> ''
                     GROUP BY published_track_id, plate_text
+                ),
+                tracked_results AS (
+                    SELECT
+                        vt.published_track_id,
+                        vt.vehicle_type,
+                        votes.plate_text,
+                        votes.reading_count,
+                        votes.mean_ocr_confidence,
+                        votes.max_ocr_confidence
+                    FROM tracked_votes AS votes
+                    JOIN vehicle_tracks AS vt
+                      ON vt.run_id = %s
+                     AND vt.published_track_id = votes.published_track_id
+                    WHERE votes.vote_rank = 1
+                ),
+                untracked_results AS (
+                    SELECT
+                        NULL AS published_track_id,
+                        'Untracked' AS vehicle_type,
+                        plate_text,
+                        COUNT(*) AS reading_count,
+                        AVG(ocr_confidence) AS mean_ocr_confidence,
+                        MAX(ocr_confidence) AS max_ocr_confidence
+                    FROM plate_observations
+                    WHERE run_id = %s
+                      AND published_track_id IS NULL
+                      AND plate_text <> ''
+                    GROUP BY plate_text
                 )
-                SELECT
-                    vt.published_track_id,
-                    vt.vehicle_type,
-                    votes.plate_text,
-                    votes.reading_count,
-                    votes.mean_ocr_confidence,
-                    votes.max_ocr_confidence
-                FROM votes
-                JOIN vehicle_tracks AS vt
-                  ON vt.run_id = %s
-                 AND vt.published_track_id = votes.published_track_id
-                WHERE votes.vote_rank = 1
-                ORDER BY vt.published_track_id
+                SELECT *
+                FROM (
+                    SELECT * FROM tracked_results
+                    UNION ALL
+                    SELECT * FROM untracked_results
+                ) AS all_results
+                ORDER BY published_track_id NULLS LAST, plate_text
                 LIMIT %s
                 """,
-                (run["run_id"], run["run_id"], limit),
+                (run["run_id"], run["run_id"], run["run_id"], limit),
             )
+
             records = cursor.fetchall()
-        return jsonable_encoder({
-            "run_id": run["run_id"],
-            "count": len(records),
-            "data": records,
-        })
+        return jsonable_encoder(
+            {
+                "run_id": run["run_id"],
+                "count": len(records),
+                "data": records,
+            }
+        )
     finally:
         analytics.close()
 

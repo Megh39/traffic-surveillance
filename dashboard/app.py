@@ -736,7 +736,7 @@ with tab_plates:
             plate_df = pd.DataFrame(plate_records)
             if not plate_df.empty:
                 a, b = st.columns(2)
-                a.metric("Tracks with OCR readings", fmt_int(len(plate_df)))
+                a.metric("Plate entries (tracked + untracked)", fmt_int(len(plate_df)))
                 b.metric(
                     "Accepted OCR observations",
                     fmt_int(plate_df["reading_count"].sum()),

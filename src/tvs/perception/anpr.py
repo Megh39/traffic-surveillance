@@ -221,18 +221,37 @@ class ANPRProcessor:
 
     @staticmethod
     def _associate(plate_box, observations) -> int | None:
+        px, py, pw, ph = plate_box
+        if pw <= 0 or ph <= 0:
+            return None
+        plate_cx = px + pw / 2.0
+        plate_cy = py + ph / 2.0
         best_track_id = None
-        best_overlap = 0.0
+        best_score = 0.0
+
         for observation in observations:
             track_id = observation.published_track_id
             if track_id is None:
                 continue
+            vx, vy, vw, vh = observation.bbox
+            if vw <= 0 or vh <= 0:
+                continue
+
+            rel_x = (plate_cx - vx) / vw
+            rel_y = (plate_cy - vy) / vh
+            if not (0.05 <= rel_x <= 0.95 and 0.35 <= rel_y <= 1.05):
+                continue
+
             overlap = intersection_over_plate(plate_box, observation.bbox)
-            if overlap > best_overlap:
-                best_overlap = overlap
+            if overlap < 0.80:
+                continue
+
+            center_penalty = abs(rel_x - 0.5) + abs(rel_y - 0.78)
+            score = overlap - 0.10 * center_penalty
+            if score > best_score:
+                best_score = score
                 best_track_id = int(track_id)
-        if best_overlap < 0.50:
-            return None
+
         return best_track_id
 
     def process(self, frame, observations):

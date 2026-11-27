@@ -28,6 +28,8 @@ def persist_finalized_track_descriptors(
     *,
     candidate_limit: int = 5,
     candidate_finder=None,
+    minimum_candidate_similarity: float = 0.82,
+    minimum_candidate_margin: float = 0.04,
 ) -> dict[str, Any]:
     """Persist descriptors and identity records atomically.
 
@@ -37,6 +39,10 @@ def persist_finalized_track_descriptors(
     """
     if candidate_limit < 1:
         raise ValueError("candidate_limit must be at least 1")
+    if not -1.0 <= minimum_candidate_similarity <= 1.0:
+        raise ValueError("minimum_candidate_similarity must be in [-1, 1]")
+    if not 0.0 <= minimum_candidate_margin <= 2.0:
+        raise ValueError("minimum_candidate_margin must be in [0, 2]")
 
     if candidate_finder is None:
         from .postgres_store import find_cross_video_candidates
@@ -82,6 +88,17 @@ def persist_finalized_track_descriptors(
                 limit=candidate_limit,
             )
             best = candidates[0] if candidates else None
+            if best is not None:
+                best_score = float(best["similarity"])
+                second_score = (
+                    float(candidates[1]["similarity"])
+                    if len(candidates) > 1 else -1.0
+                )
+                if (
+                    best_score < minimum_candidate_similarity
+                    or best_score - second_score < minimum_candidate_margin
+                ):
+                    best = None
             # Cosine similarity is mathematically in [-1, 1], but floating-point
             # rounding can produce values such as 1.0000001. Keep PostgreSQL's
             # CHECK constraint strict and clamp only this numerical overshoot.

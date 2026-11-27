@@ -15,10 +15,11 @@ memory or the request timeout. Do not use this configuration for production,
 continuous video processing, or durable evidence storage.
 
 ANPR is disabled in `render.yaml` because PaddleOCR and its plate model add a
-large cold-start and memory cost. To enable it after confirming the service
-has adequate resources, set `TVS_ANPR_ENABLED=1`. The image includes its
-Python dependencies and FFmpeg; the plate detector weights download from
-Hugging Face on first use.
+large cold-start and memory cost. PaddleOCR's current dependency stack also
+requires NumPy 1.26 on Python 3.12, which conflicts with this project's
+OpenCV/NumPy 2 runtime. The free deployment is therefore intentionally
+detection/tracking/ReID-only; do not set `TVS_ANPR_ENABLED=1` there. FFmpeg is
+included, and the ANPR packages remain an optional local-development concern.
 
 ## Render + Neon (free)
 

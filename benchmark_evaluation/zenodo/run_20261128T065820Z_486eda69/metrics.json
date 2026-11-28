@@ -1,0 +1,23 @@
+{
+  "dataset": "Zenodo Number Plate Number Identification Dataset",
+  "images_directory": "D:\\Documents\\traffic_demo\\data\\number_plate\\images",
+  "labels_file": "D:\\Documents\\traffic_demo\\data\\number_plate\\number_plate_skip4.xlsx",
+  "images_are_crops": false,
+  "detector_weights": "D:\\huggingface_cache\\hub\\models--Koushim--yolov8-license-plate-detection\\snapshots\\9aaa5cd490abe0c165882ba87f4f62658ab54d01\\best.pt",
+  "confidence_threshold": 0.25,
+  "device": "cpu",
+  "images_in_directory": 20,
+  "ground_truth_rows": 1697,
+  "evaluated_images": 20,
+  "unlabeled_images_skipped": 0,
+  "missing_label_images": 0,
+  "normalization": "uppercase and remove whitespace; preserve punctuation",
+  "filename_mapping": "exact match first; spreadsheet Cn.png/Yn.png may resolve to actual C (n).png/Y (n).png or C(n).png/Y(n).png filenames",
+  "exact_match_accuracy": 0.2,
+  "exact_matches": 4,
+  "character_error_rate": 0.4789473684210526,
+  "total_character_edits": 91,
+  "total_ground_truth_characters": 190,
+  "cer_definition": "sum Levenshtein edits / total normalized ground-truth characters",
+  "protocol": "Project OCR evaluation protocol; not claimed to be a metric protocol prescribed by the dataset owner."
+}

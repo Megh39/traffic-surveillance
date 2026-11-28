@@ -1,0 +1,32 @@
+{
+  "dataset": "VeRi",
+  "protocol": "Existing custom all-annotated-images cross-camera protocol",
+  "official_protocol_claim": false,
+  "command": [
+    "D:\\Documents\\traffic_demo\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.evaluate_veri_cross_camera",
+    "--xml",
+    "D:\\Documents\\traffic_demo\\data\\VeRi\\test_label.xml",
+    "--image-root",
+    "D:\\Documents\\traffic_demo\\data\\VeRi\\image_test",
+    "--model",
+    "D:\\Documents\\traffic_demo\\models\\reid\\osnet_ain_x1_0_vehicle_reid.onnx",
+    "--batch-size",
+    "1",
+    "--query-batch-size",
+    "16",
+    "--intra-threads",
+    "2",
+    "--inter-threads",
+    "1",
+    "--output",
+    "D:\\Documents\\traffic_demo\\benchmark_evaluation\\veri\\run_20261127T220028Z_67d1afc5\\veri_cross_camera_report.json",
+    "--embeddings",
+    "D:\\Documents\\traffic_demo\\benchmark_evaluation\\veri\\run_20261127T220028Z_67d1afc5\\veri_embeddings.npz"
+  ],
+  "git_revision": "aad1420e92c2146fb5dc023316aac8f4729aa0bd",
+  "started_utc": "run_20261127T220028Z_67d1afc5",
+  "return_code": 0,
+  "output_directory": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\veri\\run_20261127T220028Z_67d1afc5"
+}

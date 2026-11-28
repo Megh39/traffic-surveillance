@@ -1,0 +1,3481 @@
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39031
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39031
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39031.xml
+FPS                  : 30.0
+Ground-truth boxes   : 10280
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 189 | Unique IDs: 2
+Processed 100 frames | Detections: 458 | Unique IDs: 3
+Processed 150 frames | Detections: 787 | Unique IDs: 4
+Processed 200 frames | Detections: 1158 | Unique IDs: 5
+Processed 250 frames | Detections: 1594 | Unique IDs: 6
+Processed 300 frames | Detections: 2122 | Unique IDs: 9
+Processed 350 frames | Detections: 2649 | Unique IDs: 11
+Processed 400 frames | Detections: 3153 | Unique IDs: 14
+Processed 450 frames | Detections: 3645 | Unique IDs: 14
+Processed 500 frames | Detections: 4173 | Unique IDs: 19
+Processed 550 frames | Detections: 4741 | Unique IDs: 20
+Processed 600 frames | Detections: 5186 | Unique IDs: 20
+Processed 650 frames | Detections: 5606 | Unique IDs: 20
+Processed 700 frames | Detections: 5868 | Unique IDs: 20
+Processed 750 frames | Detections: 6055 | Unique IDs: 21
+Processed 800 frames | Detections: 6311 | Unique IDs: 23
+Processed 850 frames | Detections: 6682 | Unique IDs: 24
+Processed 900 frames | Detections: 7073 | Unique IDs: 26
+Processed 950 frames | Detections: 7383 | Unique IDs: 26
+Processed 1000 frames | Detections: 7802 | Unique IDs: 27
+Processed 1050 frames | Detections: 8085 | Unique IDs: 28
+Processed 1100 frames | Detections: 8372 | Unique IDs: 28
+Processed 1150 frames | Detections: 8939 | Unique IDs: 33
+Processed 1200 frames | Detections: 9727 | Unique IDs: 38
+Processed 1250 frames | Detections: 10642 | Unique IDs: 40
+Processed 1300 frames | Detections: 11650 | Unique IDs: 44
+Processed 1350 frames | Detections: 12748 | Unique IDs: 49
+Processed 1400 frames | Detections: 13688 | Unique IDs: 57
+Processed 1450 frames | Detections: 14593 | Unique IDs: 62
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39031
+Frames processed     : 1470
+Ground-truth boxes   : 10280
+YOLO detections      : 14954
+Published observations: 7721
+Unique track IDs     : 63
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 7113
+FP                   : 242
+Ignored predictions  : 366
+FN                   : 3167
+Precision            : 0.9671
+Recall               : 0.6919
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6671
+MOTP                 : 0.8119
+IDF1                 : 0.7826
+ID Precision         : 0.9383
+ID Recall            : 0.6713
+ID Switches          : 13
+Fragmentations       : 45
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 121.91 seconds
+Pipeline throughput  : 12.06 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39031_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39031_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39051
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39051
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39051.xml
+FPS                  : 30.0
+Ground-truth boxes   : 2382
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 185 | Unique IDs: 4
+Processed 100 frames | Detections: 433 | Unique IDs: 5
+Processed 150 frames | Detections: 516 | Unique IDs: 5
+Processed 200 frames | Detections: 688 | Unique IDs: 8
+Processed 250 frames | Detections: 950 | Unique IDs: 13
+Processed 300 frames | Detections: 1185 | Unique IDs: 13
+Processed 350 frames | Detections: 1345 | Unique IDs: 15
+Processed 400 frames | Detections: 1576 | Unique IDs: 17
+Processed 450 frames | Detections: 1844 | Unique IDs: 21
+Processed 500 frames | Detections: 2119 | Unique IDs: 22
+Processed 550 frames | Detections: 2516 | Unique IDs: 26
+Processed 600 frames | Detections: 2849 | Unique IDs: 29
+Processed 650 frames | Detections: 3242 | Unique IDs: 31
+Processed 700 frames | Detections: 3588 | Unique IDs: 36
+Processed 750 frames | Detections: 3995 | Unique IDs: 41
+Processed 800 frames | Detections: 4314 | Unique IDs: 43
+Processed 850 frames | Detections: 4541 | Unique IDs: 46
+Processed 900 frames | Detections: 4701 | Unique IDs: 47
+Processed 950 frames | Detections: 4819 | Unique IDs: 47
+Processed 1000 frames | Detections: 4959 | Unique IDs: 48
+Processed 1050 frames | Detections: 5125 | Unique IDs: 51
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39051
+Frames processed     : 1051
+Ground-truth boxes   : 2382
+YOLO detections      : 5128
+Published observations: 2649
+Unique track IDs     : 51
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 2241
+FP                   : 281
+Ignored predictions  : 118
+FN                   : 141
+Precision            : 0.8886
+Recall               : 0.9408
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.8195
+MOTP                 : 0.8305
+IDF1                 : 0.9078
+ID Precision         : 0.8826
+ID Recall            : 0.9345
+ID Switches          : 8
+Fragmentations       : 15
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 90.14 seconds
+Pipeline throughput  : 11.66 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39051_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39051_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39211
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39211
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39211.xml
+FPS                  : 30.0
+Ground-truth boxes   : 4258
+Ignored regions      : 1
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1101 | Unique IDs: 8
+Processed 100 frames | Detections: 2127 | Unique IDs: 9
+Processed 150 frames | Detections: 3095 | Unique IDs: 9
+Processed 200 frames | Detections: 4024 | Unique IDs: 9
+Processed 250 frames | Detections: 4934 | Unique IDs: 10
+Processed 300 frames | Detections: 5868 | Unique IDs: 10
+Processed 350 frames | Detections: 6854 | Unique IDs: 10
+Processed 400 frames | Detections: 7810 | Unique IDs: 13
+Processed 450 frames | Detections: 8764 | Unique IDs: 13
+Processed 500 frames | Detections: 11761 | Unique IDs: 19
+Processed 550 frames | Detections: 12935 | Unique IDs: 22
+Processed 600 frames | Detections: 14272 | Unique IDs: 24
+Processed 650 frames | Detections: 15584 | Unique IDs: 29
+Processed 700 frames | Detections: 16737 | Unique IDs: 30
+Processed 750 frames | Detections: 17950 | Unique IDs: 32
+Processed 800 frames | Detections: 19176 | Unique IDs: 32
+Processed 850 frames | Detections: 20216 | Unique IDs: 35
+Processed 900 frames | Detections: 21108 | Unique IDs: 36
+Processed 950 frames | Detections: 22071 | Unique IDs: 37
+Processed 1000 frames | Detections: 22870 | Unique IDs: 38
+Processed 1050 frames | Detections: 23771 | Unique IDs: 39
+Processed 1100 frames | Detections: 24487 | Unique IDs: 42
+Processed 1150 frames | Detections: 25171 | Unique IDs: 43
+Processed 1200 frames | Detections: 25776 | Unique IDs: 45
+Processed 1250 frames | Detections: 26365 | Unique IDs: 46
+Processed 1300 frames | Detections: 27040 | Unique IDs: 46
+Processed 1350 frames | Detections: 27783 | Unique IDs: 46
+Processed 1400 frames | Detections: 28459 | Unique IDs: 47
+Processed 1450 frames | Detections: 29066 | Unique IDs: 48
+Processed 1500 frames | Detections: 29697 | Unique IDs: 50
+Processed 1550 frames | Detections: 30294 | Unique IDs: 52
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39211
+Frames processed     : 1566
+Ground-truth boxes   : 4258
+YOLO detections      : 30480
+Published observations: 8276
+Unique track IDs     : 52
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 4095
+FP                   : 248
+Ignored predictions  : 3385
+FN                   : 163
+Precision            : 0.9429
+Recall               : 0.9617
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.8967
+MOTP                 : 0.8162
+IDF1                 : 0.9057
+ID Precision         : 0.8968
+ID Recall            : 0.9147
+ID Switches          : 29
+Fragmentations       : 11
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 133.88 seconds
+Pipeline throughput  : 11.70 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39211_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39211_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39271
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39271
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39271.xml
+FPS                  : 30.0
+Ground-truth boxes   : 8329
+Ignored regions      : 4
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 597 | Unique IDs: 4
+Processed 100 frames | Detections: 1374 | Unique IDs: 8
+Processed 150 frames | Detections: 2034 | Unique IDs: 12
+Processed 200 frames | Detections: 2793 | Unique IDs: 14
+Processed 250 frames | Detections: 3539 | Unique IDs: 17
+Processed 300 frames | Detections: 4260 | Unique IDs: 19
+Processed 350 frames | Detections: 5025 | Unique IDs: 22
+Processed 400 frames | Detections: 5877 | Unique IDs: 23
+Processed 450 frames | Detections: 6833 | Unique IDs: 25
+Processed 500 frames | Detections: 7729 | Unique IDs: 30
+Processed 550 frames | Detections: 8628 | Unique IDs: 31
+Processed 600 frames | Detections: 9470 | Unique IDs: 36
+Processed 650 frames | Detections: 10342 | Unique IDs: 40
+Processed 700 frames | Detections: 11050 | Unique IDs: 45
+Processed 750 frames | Detections: 11870 | Unique IDs: 46
+Processed 800 frames | Detections: 12754 | Unique IDs: 50
+Processed 850 frames | Detections: 13771 | Unique IDs: 55
+Processed 900 frames | Detections: 14737 | Unique IDs: 57
+Processed 950 frames | Detections: 15874 | Unique IDs: 64
+Processed 1000 frames | Detections: 17009 | Unique IDs: 70
+Processed 1050 frames | Detections: 18019 | Unique IDs: 78
+Processed 1100 frames | Detections: 19049 | Unique IDs: 82
+Processed 1150 frames | Detections: 19980 | Unique IDs: 84
+Processed 1200 frames | Detections: 20928 | Unique IDs: 88
+Processed 1250 frames | Detections: 21882 | Unique IDs: 93
+Processed 1300 frames | Detections: 22769 | Unique IDs: 99
+Processed 1350 frames | Detections: 23648 | Unique IDs: 100
+Processed 1400 frames | Detections: 24467 | Unique IDs: 103
+Processed 1450 frames | Detections: 25169 | Unique IDs: 105
+Processed 1500 frames | Detections: 26000 | Unique IDs: 108
+Processed 1550 frames | Detections: 26766 | Unique IDs: 111
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39271
+Frames processed     : 1566
+Ground-truth boxes   : 8329
+YOLO detections      : 27051
+Published observations: 12591
+Unique track IDs     : 112
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 7820
+FP                   : 763
+Ignored predictions  : 3992
+FN                   : 509
+Precision            : 0.9111
+Recall               : 0.9389
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.8463
+MOTP                 : 0.8348
+IDF1                 : 0.9039
+ID Precision         : 0.8905
+ID Recall            : 0.9176
+ID Switches          : 8
+Fragmentations       : 20
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 126.73 seconds
+Pipeline throughput  : 12.36 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39271_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39271_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39311
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39311
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39311.xml
+FPS                  : 30.0
+Ground-truth boxes   : 22034
+Ignored regions      : 7
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1386 | Unique IDs: 18
+Processed 100 frames | Detections: 2762 | Unique IDs: 27
+Processed 150 frames | Detections: 4118 | Unique IDs: 31
+Processed 200 frames | Detections: 5606 | Unique IDs: 36
+Processed 250 frames | Detections: 7152 | Unique IDs: 40
+Processed 300 frames | Detections: 8736 | Unique IDs: 44
+Processed 350 frames | Detections: 10337 | Unique IDs: 51
+Processed 400 frames | Detections: 12083 | Unique IDs: 59
+Processed 450 frames | Detections: 13705 | Unique IDs: 62
+Processed 500 frames | Detections: 15347 | Unique IDs: 66
+Processed 550 frames | Detections: 17146 | Unique IDs: 67
+Processed 600 frames | Detections: 19053 | Unique IDs: 72
+Processed 650 frames | Detections: 20978 | Unique IDs: 74
+Processed 700 frames | Detections: 22857 | Unique IDs: 78
+Processed 750 frames | Detections: 24496 | Unique IDs: 80
+Processed 800 frames | Detections: 26429 | Unique IDs: 85
+Processed 850 frames | Detections: 28339 | Unique IDs: 91
+Processed 900 frames | Detections: 30232 | Unique IDs: 96
+Processed 950 frames | Detections: 31865 | Unique IDs: 100
+Processed 1000 frames | Detections: 33640 | Unique IDs: 107
+Processed 1050 frames | Detections: 35598 | Unique IDs: 116
+Processed 1100 frames | Detections: 37767 | Unique IDs: 121
+Processed 1150 frames | Detections: 40080 | Unique IDs: 127
+Processed 1200 frames | Detections: 42451 | Unique IDs: 138
+Processed 1250 frames | Detections: 44658 | Unique IDs: 151
+Processed 1300 frames | Detections: 46651 | Unique IDs: 157
+Processed 1350 frames | Detections: 48555 | Unique IDs: 159
+Processed 1400 frames | Detections: 50617 | Unique IDs: 164
+Processed 1450 frames | Detections: 52770 | Unique IDs: 167
+Processed 1500 frames | Detections: 54975 | Unique IDs: 172
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39311
+Frames processed     : 1505
+Ground-truth boxes   : 22034
+YOLO detections      : 55190
+Published observations: 29254
+Unique track IDs     : 172
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 15252
+FP                   : 1790
+Ignored predictions  : 12212
+FN                   : 6782
+Precision            : 0.8950
+Recall               : 0.6922
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6067
+MOTP                 : 0.8016
+IDF1                 : 0.6856
+ID Precision         : 0.7860
+ID Recall            : 0.6079
+ID Switches          : 93
+Fragmentations       : 127
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 124.84 seconds
+Pipeline throughput  : 12.06 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39311_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39311_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39361
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39361
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39361.xml
+FPS                  : 30.0
+Ground-truth boxes   : 11802
+Ignored regions      : 6
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1942 | Unique IDs: 14
+Processed 100 frames | Detections: 3979 | Unique IDs: 22
+Processed 150 frames | Detections: 6081 | Unique IDs: 34
+Processed 200 frames | Detections: 7916 | Unique IDs: 39
+Processed 250 frames | Detections: 9603 | Unique IDs: 41
+Processed 300 frames | Detections: 11303 | Unique IDs: 46
+Processed 350 frames | Detections: 13236 | Unique IDs: 50
+Processed 400 frames | Detections: 14987 | Unique IDs: 56
+Processed 450 frames | Detections: 17107 | Unique IDs: 63
+Processed 500 frames | Detections: 18976 | Unique IDs: 66
+Processed 550 frames | Detections: 20829 | Unique IDs: 72
+Processed 600 frames | Detections: 22520 | Unique IDs: 75
+Processed 650 frames | Detections: 24639 | Unique IDs: 83
+Processed 700 frames | Detections: 26708 | Unique IDs: 93
+Processed 750 frames | Detections: 28622 | Unique IDs: 98
+Processed 800 frames | Detections: 30280 | Unique IDs: 102
+Processed 850 frames | Detections: 31874 | Unique IDs: 106
+Processed 900 frames | Detections: 33403 | Unique IDs: 107
+Processed 950 frames | Detections: 34851 | Unique IDs: 108
+Processed 1000 frames | Detections: 36396 | Unique IDs: 111
+Processed 1050 frames | Detections: 38007 | Unique IDs: 114
+Processed 1100 frames | Detections: 39643 | Unique IDs: 116
+Processed 1150 frames | Detections: 41225 | Unique IDs: 117
+Processed 1200 frames | Detections: 42692 | Unique IDs: 119
+Processed 1250 frames | Detections: 44155 | Unique IDs: 120
+Processed 1300 frames | Detections: 45643 | Unique IDs: 120
+Processed 1350 frames | Detections: 47296 | Unique IDs: 122
+Processed 1400 frames | Detections: 48795 | Unique IDs: 123
+Processed 1450 frames | Detections: 50146 | Unique IDs: 127
+Processed 1500 frames | Detections: 51610 | Unique IDs: 133
+Processed 1550 frames | Detections: 53213 | Unique IDs: 142
+Processed 1600 frames | Detections: 55007 | Unique IDs: 151
+Processed 1650 frames | Detections: 57105 | Unique IDs: 158
+Processed 1700 frames | Detections: 59101 | Unique IDs: 166
+Processed 1750 frames | Detections: 61073 | Unique IDs: 178
+Processed 1800 frames | Detections: 63231 | Unique IDs: 187
+Processed 1850 frames | Detections: 65347 | Unique IDs: 195
+Processed 1900 frames | Detections: 67290 | Unique IDs: 204
+Processed 1950 frames | Detections: 69225 | Unique IDs: 209
+Processed 2000 frames | Detections: 71094 | Unique IDs: 212
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39361
+Frames processed     : 2030
+Ground-truth boxes   : 11802
+YOLO detections      : 72304
+Published observations: 31874
+Unique track IDs     : 219
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 10687
+FP                   : 2331
+Ignored predictions  : 18856
+FN                   : 1115
+Precision            : 0.8209
+Recall               : 0.9055
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.7028
+MOTP                 : 0.8513
+IDF1                 : 0.8463
+ID Precision         : 0.8068
+ID Recall            : 0.8899
+ID Switches          : 62
+Fragmentations       : 36
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 159.77 seconds
+Pipeline throughput  : 12.71 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39361_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39361_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39371
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39371
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39371.xml
+FPS                  : 30.0
+Ground-truth boxes   : 5750
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 426 | Unique IDs: 7
+Processed 100 frames | Detections: 906 | Unique IDs: 12
+Processed 150 frames | Detections: 1348 | Unique IDs: 14
+Processed 200 frames | Detections: 1901 | Unique IDs: 15
+Processed 250 frames | Detections: 2569 | Unique IDs: 20
+Processed 300 frames | Detections: 3194 | Unique IDs: 28
+Processed 350 frames | Detections: 3807 | Unique IDs: 33
+Processed 400 frames | Detections: 4382 | Unique IDs: 35
+Processed 450 frames | Detections: 5075 | Unique IDs: 42
+Processed 500 frames | Detections: 5694 | Unique IDs: 47
+Processed 550 frames | Detections: 6289 | Unique IDs: 50
+Processed 600 frames | Detections: 6947 | Unique IDs: 53
+Processed 650 frames | Detections: 7546 | Unique IDs: 57
+Processed 700 frames | Detections: 8098 | Unique IDs: 60
+Processed 750 frames | Detections: 8568 | Unique IDs: 63
+Processed 800 frames | Detections: 9015 | Unique IDs: 65
+Processed 850 frames | Detections: 9480 | Unique IDs: 66
+Processed 900 frames | Detections: 10008 | Unique IDs: 67
+Processed 950 frames | Detections: 10513 | Unique IDs: 69
+Processed 1000 frames | Detections: 11055 | Unique IDs: 74
+Processed 1050 frames | Detections: 11544 | Unique IDs: 76
+Processed 1100 frames | Detections: 11926 | Unique IDs: 79
+Processed 1150 frames | Detections: 12310 | Unique IDs: 83
+Processed 1200 frames | Detections: 12723 | Unique IDs: 83
+Processed 1250 frames | Detections: 13096 | Unique IDs: 84
+Processed 1300 frames | Detections: 13466 | Unique IDs: 86
+Processed 1350 frames | Detections: 13835 | Unique IDs: 86
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39371
+Frames processed     : 1390
+Ground-truth boxes   : 5750
+YOLO detections      : 14056
+Published observations: 7776
+Unique track IDs     : 87
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 4954
+FP                   : 1147
+Ignored predictions  : 1675
+FN                   : 796
+Precision            : 0.8120
+Recall               : 0.8616
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6602
+MOTP                 : 0.8059
+IDF1                 : 0.8231
+ID Precision         : 0.7994
+ID Recall            : 0.8482
+ID Switches          : 11
+Fragmentations       : 46
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 104.85 seconds
+Pipeline throughput  : 13.26 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39371_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39371_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39401
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39401
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39401.xml
+FPS                  : 30.0
+Ground-truth boxes   : 13768
+Ignored regions      : 4
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1905 | Unique IDs: 27
+Processed 100 frames | Detections: 3722 | Unique IDs: 36
+Processed 150 frames | Detections: 5539 | Unique IDs: 42
+Processed 200 frames | Detections: 7363 | Unique IDs: 52
+Processed 250 frames | Detections: 9252 | Unique IDs: 59
+Processed 300 frames | Detections: 11113 | Unique IDs: 66
+Processed 350 frames | Detections: 12799 | Unique IDs: 75
+Processed 400 frames | Detections: 14535 | Unique IDs: 83
+Processed 450 frames | Detections: 16175 | Unique IDs: 88
+Processed 500 frames | Detections: 17993 | Unique IDs: 101
+Processed 550 frames | Detections: 19748 | Unique IDs: 105
+Processed 600 frames | Detections: 21394 | Unique IDs: 112
+Processed 650 frames | Detections: 22976 | Unique IDs: 117
+Processed 700 frames | Detections: 24478 | Unique IDs: 122
+Processed 750 frames | Detections: 26198 | Unique IDs: 132
+Processed 800 frames | Detections: 28048 | Unique IDs: 139
+Processed 850 frames | Detections: 29755 | Unique IDs: 152
+Processed 900 frames | Detections: 31365 | Unique IDs: 160
+Processed 950 frames | Detections: 33150 | Unique IDs: 166
+Processed 1000 frames | Detections: 34765 | Unique IDs: 170
+Processed 1050 frames | Detections: 36537 | Unique IDs: 179
+Processed 1100 frames | Detections: 38257 | Unique IDs: 184
+Processed 1150 frames | Detections: 39797 | Unique IDs: 188
+Processed 1200 frames | Detections: 41156 | Unique IDs: 193
+Processed 1250 frames | Detections: 42943 | Unique IDs: 197
+Processed 1300 frames | Detections: 44788 | Unique IDs: 203
+Processed 1350 frames | Detections: 46594 | Unique IDs: 210
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39401
+Frames processed     : 1385
+Ground-truth boxes   : 13768
+YOLO detections      : 47876
+Published observations: 22551
+Unique track IDs     : 213
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 13124
+FP                   : 2858
+Ignored predictions  : 6569
+FN                   : 644
+Precision            : 0.8212
+Recall               : 0.9532
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.7427
+MOTP                 : 0.8598
+IDF1                 : 0.8556
+ID Precision         : 0.7963
+ID Recall            : 0.9244
+ID Switches          : 40
+Fragmentations       : 60
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 110.82 seconds
+Pipeline throughput  : 12.50 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39401_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39401_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39501
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39501
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39501.xml
+FPS                  : 30.0
+Ground-truth boxes   : 5715
+Ignored regions      : 10
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1697 | Unique IDs: 16
+Processed 100 frames | Detections: 3201 | Unique IDs: 20
+Processed 150 frames | Detections: 4991 | Unique IDs: 25
+Processed 200 frames | Detections: 7115 | Unique IDs: 35
+Processed 250 frames | Detections: 8842 | Unique IDs: 45
+Processed 300 frames | Detections: 10574 | Unique IDs: 51
+Processed 350 frames | Detections: 12301 | Unique IDs: 57
+Processed 400 frames | Detections: 14275 | Unique IDs: 66
+Processed 450 frames | Detections: 16203 | Unique IDs: 76
+Processed 500 frames | Detections: 17862 | Unique IDs: 84
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39501
+Frames processed     : 540
+Ground-truth boxes   : 5715
+YOLO detections      : 19017
+Published observations: 6060
+Unique track IDs     : 91
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 2795
+FP                   : 758
+Ignored predictions  : 2507
+FN                   : 2920
+Precision            : 0.7867
+Recall               : 0.4891
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.3545
+MOTP                 : 0.7937
+IDF1                 : 0.5965
+ID Precision         : 0.7779
+ID Recall            : 0.4836
+ID Switches          : 11
+Fragmentations       : 16
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 44.26 seconds
+Pipeline throughput  : 12.20 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39501_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39501_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_39511
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_39511
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_39511.xml
+FPS                  : 30.0
+Ground-truth boxes   : 2300
+Ignored regions      : 8
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1470 | Unique IDs: 12
+Processed 100 frames | Detections: 2752 | Unique IDs: 15
+Processed 150 frames | Detections: 4316 | Unique IDs: 20
+Processed 200 frames | Detections: 5903 | Unique IDs: 24
+Processed 250 frames | Detections: 7243 | Unique IDs: 31
+Processed 300 frames | Detections: 8431 | Unique IDs: 35
+Processed 350 frames | Detections: 9544 | Unique IDs: 40
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_39511
+Frames processed     : 380
+Ground-truth boxes   : 2300
+YOLO detections      : 10050
+Published observations: 3088
+Unique track IDs     : 42
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 1481
+FP                   : 428
+Ignored predictions  : 1179
+FN                   : 819
+Precision            : 0.7758
+Recall               : 0.6439
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4504
+MOTP                 : 0.8059
+IDF1                 : 0.6329
+ID Precision         : 0.6977
+ID Recall            : 0.5791
+ID Switches          : 17
+Fragmentations       : 14
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 32.39 seconds
+Pipeline throughput  : 11.73 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39511_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_39511_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40701
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40701
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40701.xml
+FPS                  : 30.0
+Ground-truth boxes   : 15424
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1333 | Unique IDs: 14
+Processed 100 frames | Detections: 2802 | Unique IDs: 22
+Processed 150 frames | Detections: 4354 | Unique IDs: 36
+Processed 200 frames | Detections: 6107 | Unique IDs: 45
+Processed 250 frames | Detections: 7756 | Unique IDs: 56
+Processed 300 frames | Detections: 9539 | Unique IDs: 70
+Processed 350 frames | Detections: 11695 | Unique IDs: 88
+Processed 400 frames | Detections: 13631 | Unique IDs: 96
+Processed 450 frames | Detections: 15516 | Unique IDs: 109
+Processed 500 frames | Detections: 17602 | Unique IDs: 121
+Processed 550 frames | Detections: 19732 | Unique IDs: 136
+Processed 600 frames | Detections: 22102 | Unique IDs: 150
+Processed 650 frames | Detections: 24471 | Unique IDs: 158
+Processed 700 frames | Detections: 26700 | Unique IDs: 166
+Processed 750 frames | Detections: 28942 | Unique IDs: 173
+Processed 800 frames | Detections: 31299 | Unique IDs: 177
+Processed 850 frames | Detections: 33603 | Unique IDs: 184
+Processed 900 frames | Detections: 35966 | Unique IDs: 194
+Processed 950 frames | Detections: 38553 | Unique IDs: 200
+Processed 1000 frames | Detections: 40858 | Unique IDs: 211
+Processed 1050 frames | Detections: 43103 | Unique IDs: 217
+Processed 1100 frames | Detections: 45417 | Unique IDs: 219
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40701
+Frames processed     : 1130
+Ground-truth boxes   : 15424
+YOLO detections      : 46868
+Published observations: 23338
+Unique track IDs     : 225
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 12920
+FP                   : 4105
+Ignored predictions  : 6313
+FN                   : 2504
+Precision            : 0.7589
+Recall               : 0.8377
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.5678
+MOTP                 : 0.8530
+IDF1                 : 0.7467
+ID Precision         : 0.7116
+ID Recall            : 0.7855
+ID Switches          : 57
+Fragmentations       : 84
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 100.24 seconds
+Pipeline throughput  : 11.27 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40701_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40701_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40711
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40711
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40711.xml
+FPS                  : 30.0
+Ground-truth boxes   : 6904
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1644 | Unique IDs: 23
+Processed 100 frames | Detections: 3142 | Unique IDs: 28
+Processed 150 frames | Detections: 4736 | Unique IDs: 35
+Processed 200 frames | Detections: 6317 | Unique IDs: 40
+Processed 250 frames | Detections: 7938 | Unique IDs: 47
+Processed 300 frames | Detections: 9522 | Unique IDs: 57
+Processed 350 frames | Detections: 11288 | Unique IDs: 67
+Processed 400 frames | Detections: 13033 | Unique IDs: 71
+Processed 450 frames | Detections: 14712 | Unique IDs: 74
+Processed 500 frames | Detections: 16260 | Unique IDs: 76
+Processed 550 frames | Detections: 17870 | Unique IDs: 83
+Processed 600 frames | Detections: 19257 | Unique IDs: 90
+Processed 650 frames | Detections: 20506 | Unique IDs: 93
+Processed 700 frames | Detections: 21767 | Unique IDs: 94
+Processed 750 frames | Detections: 23182 | Unique IDs: 97
+Processed 800 frames | Detections: 24658 | Unique IDs: 98
+Processed 850 frames | Detections: 25868 | Unique IDs: 102
+Processed 900 frames | Detections: 27176 | Unique IDs: 104
+Processed 950 frames | Detections: 28480 | Unique IDs: 110
+Processed 1000 frames | Detections: 29675 | Unique IDs: 111
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40711
+Frames processed     : 1030
+Ground-truth boxes   : 6904
+YOLO detections      : 30202
+Published observations: 15102
+Unique track IDs     : 111
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 6476
+FP                   : 1791
+Ignored predictions  : 6835
+FN                   : 428
+Precision            : 0.7834
+Recall               : 0.9380
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6741
+MOTP                 : 0.8451
+IDF1                 : 0.8255
+ID Precision         : 0.7575
+ID Recall            : 0.9070
+ID Switches          : 31
+Fragmentations       : 22
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 87.48 seconds
+Pipeline throughput  : 11.77 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40711_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40711_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40712
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40712
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40712.xml
+FPS                  : 30.0
+Ground-truth boxes   : 21656
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1137 | Unique IDs: 10
+Processed 100 frames | Detections: 2077 | Unique IDs: 12
+Processed 150 frames | Detections: 3232 | Unique IDs: 15
+Processed 200 frames | Detections: 4334 | Unique IDs: 18
+Processed 250 frames | Detections: 5687 | Unique IDs: 24
+Processed 300 frames | Detections: 6987 | Unique IDs: 26
+Processed 350 frames | Detections: 8267 | Unique IDs: 30
+Processed 400 frames | Detections: 9505 | Unique IDs: 33
+Processed 450 frames | Detections: 10669 | Unique IDs: 39
+Processed 500 frames | Detections: 11949 | Unique IDs: 44
+Processed 550 frames | Detections: 13259 | Unique IDs: 51
+Processed 600 frames | Detections: 14621 | Unique IDs: 55
+Processed 650 frames | Detections: 15799 | Unique IDs: 56
+Processed 700 frames | Detections: 16859 | Unique IDs: 57
+Processed 750 frames | Detections: 18050 | Unique IDs: 59
+Processed 800 frames | Detections: 19128 | Unique IDs: 62
+Processed 850 frames | Detections: 20177 | Unique IDs: 62
+Processed 900 frames | Detections: 21222 | Unique IDs: 66
+Processed 950 frames | Detections: 22472 | Unique IDs: 68
+Processed 1000 frames | Detections: 23861 | Unique IDs: 71
+Processed 1050 frames | Detections: 25201 | Unique IDs: 75
+Processed 1100 frames | Detections: 26368 | Unique IDs: 75
+Processed 1150 frames | Detections: 27615 | Unique IDs: 79
+Processed 1200 frames | Detections: 28844 | Unique IDs: 80
+Processed 1250 frames | Detections: 29970 | Unique IDs: 82
+Processed 1300 frames | Detections: 31292 | Unique IDs: 84
+Processed 1350 frames | Detections: 32655 | Unique IDs: 85
+Processed 1400 frames | Detections: 33994 | Unique IDs: 89
+Processed 1450 frames | Detections: 35346 | Unique IDs: 91
+Processed 1500 frames | Detections: 36795 | Unique IDs: 92
+Processed 1550 frames | Detections: 38253 | Unique IDs: 93
+Processed 1600 frames | Detections: 39820 | Unique IDs: 97
+Processed 1650 frames | Detections: 41415 | Unique IDs: 100
+Processed 1700 frames | Detections: 42999 | Unique IDs: 103
+Processed 1750 frames | Detections: 44583 | Unique IDs: 106
+Processed 1800 frames | Detections: 46072 | Unique IDs: 109
+Processed 1850 frames | Detections: 47680 | Unique IDs: 110
+Processed 1900 frames | Detections: 49336 | Unique IDs: 115
+Processed 1950 frames | Detections: 50967 | Unique IDs: 117
+Processed 2000 frames | Detections: 52692 | Unique IDs: 122
+Processed 2050 frames | Detections: 54653 | Unique IDs: 130
+Processed 2100 frames | Detections: 56548 | Unique IDs: 135
+Processed 2150 frames | Detections: 58462 | Unique IDs: 141
+Processed 2200 frames | Detections: 60254 | Unique IDs: 143
+Processed 2250 frames | Detections: 61847 | Unique IDs: 147
+Processed 2300 frames | Detections: 63366 | Unique IDs: 151
+Processed 2350 frames | Detections: 64920 | Unique IDs: 156
+Processed 2400 frames | Detections: 66650 | Unique IDs: 156
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40712
+Frames processed     : 2400
+Ground-truth boxes   : 21656
+YOLO detections      : 66650
+Published observations: 31649
+Unique track IDs     : 156
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 21271
+FP                   : 2987
+Ignored predictions  : 7391
+FN                   : 385
+Precision            : 0.8769
+Recall               : 0.9822
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.8397
+MOTP                 : 0.8890
+IDF1                 : 0.8947
+ID Precision         : 0.8467
+ID Recall            : 0.9484
+ID Switches          : 99
+Fragmentations       : 61
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 207.91 seconds
+Pipeline throughput  : 11.54 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40712_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40712_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40714
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40714
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40714.xml
+FPS                  : 30.0
+Ground-truth boxes   : 33066
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2340 | Unique IDs: 22
+Processed 100 frames | Detections: 4581 | Unique IDs: 29
+Processed 150 frames | Detections: 6834 | Unique IDs: 33
+Processed 200 frames | Detections: 9308 | Unique IDs: 36
+Processed 250 frames | Detections: 11622 | Unique IDs: 39
+Processed 300 frames | Detections: 13899 | Unique IDs: 44
+Processed 350 frames | Detections: 16265 | Unique IDs: 48
+Processed 400 frames | Detections: 18506 | Unique IDs: 49
+Processed 450 frames | Detections: 20534 | Unique IDs: 49
+Processed 500 frames | Detections: 22595 | Unique IDs: 51
+Processed 550 frames | Detections: 24864 | Unique IDs: 53
+Processed 600 frames | Detections: 26961 | Unique IDs: 54
+Processed 650 frames | Detections: 29084 | Unique IDs: 55
+Processed 700 frames | Detections: 31090 | Unique IDs: 59
+Processed 750 frames | Detections: 32874 | Unique IDs: 59
+Processed 800 frames | Detections: 34613 | Unique IDs: 63
+Processed 850 frames | Detections: 36366 | Unique IDs: 68
+Processed 900 frames | Detections: 37981 | Unique IDs: 71
+Processed 950 frames | Detections: 39642 | Unique IDs: 74
+Processed 1000 frames | Detections: 41140 | Unique IDs: 78
+Processed 1050 frames | Detections: 42677 | Unique IDs: 83
+Processed 1100 frames | Detections: 44185 | Unique IDs: 90
+Processed 1150 frames | Detections: 45708 | Unique IDs: 95
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40714
+Frames processed     : 1180
+Ground-truth boxes   : 33066
+YOLO detections      : 46692
+Published observations: 23667
+Unique track IDs     : 99
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 21349
+FP                   : 1546
+Ignored predictions  : 772
+FN                   : 11717
+Precision            : 0.9325
+Recall               : 0.6456
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.5972
+MOTP                 : 0.8135
+IDF1                 : 0.7180
+ID Precision         : 0.8775
+ID Recall            : 0.6076
+ID Switches          : 55
+Fragmentations       : 79
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 106.74 seconds
+Pipeline throughput  : 11.05 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40714_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40714_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40742
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40742
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40742.xml
+FPS                  : 30.0
+Ground-truth boxes   : 21593
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1637 | Unique IDs: 4
+Processed 100 frames | Detections: 3271 | Unique IDs: 6
+Processed 150 frames | Detections: 4974 | Unique IDs: 9
+Processed 200 frames | Detections: 6824 | Unique IDs: 15
+Processed 250 frames | Detections: 8698 | Unique IDs: 22
+Processed 300 frames | Detections: 10568 | Unique IDs: 27
+Processed 350 frames | Detections: 12485 | Unique IDs: 32
+Processed 400 frames | Detections: 14378 | Unique IDs: 36
+Processed 450 frames | Detections: 16099 | Unique IDs: 40
+Processed 500 frames | Detections: 17805 | Unique IDs: 40
+Processed 550 frames | Detections: 19425 | Unique IDs: 45
+Processed 600 frames | Detections: 21103 | Unique IDs: 49
+Processed 650 frames | Detections: 22656 | Unique IDs: 52
+Processed 700 frames | Detections: 24164 | Unique IDs: 54
+Processed 750 frames | Detections: 25723 | Unique IDs: 55
+Processed 800 frames | Detections: 27195 | Unique IDs: 55
+Processed 850 frames | Detections: 28602 | Unique IDs: 56
+Processed 900 frames | Detections: 29914 | Unique IDs: 60
+Processed 950 frames | Detections: 31223 | Unique IDs: 61
+Processed 1000 frames | Detections: 32677 | Unique IDs: 65
+Processed 1050 frames | Detections: 34245 | Unique IDs: 68
+Processed 1100 frames | Detections: 35736 | Unique IDs: 70
+Processed 1150 frames | Detections: 37186 | Unique IDs: 71
+Processed 1200 frames | Detections: 38666 | Unique IDs: 73
+Processed 1250 frames | Detections: 40125 | Unique IDs: 74
+Processed 1300 frames | Detections: 41702 | Unique IDs: 77
+Processed 1350 frames | Detections: 43325 | Unique IDs: 82
+Processed 1400 frames | Detections: 45164 | Unique IDs: 87
+Processed 1450 frames | Detections: 46909 | Unique IDs: 95
+Processed 1500 frames | Detections: 48498 | Unique IDs: 101
+Processed 1550 frames | Detections: 50030 | Unique IDs: 105
+Processed 1600 frames | Detections: 51472 | Unique IDs: 110
+Processed 1650 frames | Detections: 52695 | Unique IDs: 113
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40742
+Frames processed     : 1655
+Ground-truth boxes   : 21593
+YOLO detections      : 52817
+Published observations: 17201
+Unique track IDs     : 114
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 10148
+FP                   : 4712
+Ignored predictions  : 2341
+FN                   : 11445
+Precision            : 0.6829
+Recall               : 0.4700
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.2507
+MOTP                 : 0.8641
+IDF1                 : 0.5427
+ID Precision         : 0.6656
+ID Recall            : 0.4581
+ID Switches          : 23
+Fragmentations       : 47
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 137.17 seconds
+Pipeline throughput  : 12.07 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40742_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40742_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40743
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40743
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40743.xml
+FPS                  : 30.0
+Ground-truth boxes   : 13185
+Ignored regions      : 6
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1149 | Unique IDs: 10
+Processed 100 frames | Detections: 2346 | Unique IDs: 15
+Processed 150 frames | Detections: 3522 | Unique IDs: 17
+Processed 200 frames | Detections: 4822 | Unique IDs: 20
+Processed 250 frames | Detections: 6372 | Unique IDs: 30
+Processed 300 frames | Detections: 7813 | Unique IDs: 39
+Processed 350 frames | Detections: 9066 | Unique IDs: 43
+Processed 400 frames | Detections: 10140 | Unique IDs: 47
+Processed 450 frames | Detections: 11553 | Unique IDs: 54
+Processed 500 frames | Detections: 12565 | Unique IDs: 55
+Processed 550 frames | Detections: 13613 | Unique IDs: 57
+Processed 600 frames | Detections: 14743 | Unique IDs: 63
+Processed 650 frames | Detections: 15881 | Unique IDs: 68
+Processed 700 frames | Detections: 17210 | Unique IDs: 72
+Processed 750 frames | Detections: 18539 | Unique IDs: 78
+Processed 800 frames | Detections: 19891 | Unique IDs: 85
+Processed 850 frames | Detections: 21234 | Unique IDs: 90
+Processed 900 frames | Detections: 22567 | Unique IDs: 91
+Processed 950 frames | Detections: 23829 | Unique IDs: 94
+Processed 1000 frames | Detections: 25084 | Unique IDs: 96
+Processed 1050 frames | Detections: 26330 | Unique IDs: 100
+Processed 1100 frames | Detections: 27470 | Unique IDs: 105
+Processed 1150 frames | Detections: 28797 | Unique IDs: 108
+Processed 1200 frames | Detections: 30195 | Unique IDs: 112
+Processed 1250 frames | Detections: 31585 | Unique IDs: 115
+Processed 1300 frames | Detections: 33088 | Unique IDs: 120
+Processed 1350 frames | Detections: 34636 | Unique IDs: 125
+Processed 1400 frames | Detections: 35966 | Unique IDs: 128
+Processed 1450 frames | Detections: 37309 | Unique IDs: 129
+Processed 1500 frames | Detections: 38731 | Unique IDs: 130
+Processed 1550 frames | Detections: 40029 | Unique IDs: 132
+Processed 1600 frames | Detections: 41306 | Unique IDs: 133
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40743
+Frames processed     : 1629
+Ground-truth boxes   : 13185
+YOLO detections      : 42035
+Published observations: 17413
+Unique track IDs     : 134
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 12168
+FP                   : 2032
+Ignored predictions  : 3204
+FN                   : 1017
+Precision            : 0.8569
+Recall               : 0.9229
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.7668
+MOTP                 : 0.8756
+IDF1                 : 0.8798
+ID Precision         : 0.8484
+ID Recall            : 0.9137
+ID Switches          : 26
+Fragmentations       : 65
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 133.27 seconds
+Pipeline throughput  : 12.22 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40743_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40743_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40761
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40761
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40761.xml
+FPS                  : 30.0
+Ground-truth boxes   : 19295
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 892 | Unique IDs: 7
+Processed 100 frames | Detections: 1940 | Unique IDs: 15
+Processed 150 frames | Detections: 2977 | Unique IDs: 18
+Processed 200 frames | Detections: 3988 | Unique IDs: 27
+Processed 250 frames | Detections: 5035 | Unique IDs: 35
+Processed 300 frames | Detections: 6088 | Unique IDs: 43
+Processed 350 frames | Detections: 7171 | Unique IDs: 50
+Processed 400 frames | Detections: 8179 | Unique IDs: 56
+Processed 450 frames | Detections: 9033 | Unique IDs: 58
+Processed 500 frames | Detections: 9940 | Unique IDs: 62
+Processed 550 frames | Detections: 11184 | Unique IDs: 71
+Processed 600 frames | Detections: 12503 | Unique IDs: 82
+Processed 650 frames | Detections: 13642 | Unique IDs: 87
+Processed 700 frames | Detections: 14435 | Unique IDs: 92
+Processed 750 frames | Detections: 15339 | Unique IDs: 102
+Processed 800 frames | Detections: 16275 | Unique IDs: 106
+Processed 850 frames | Detections: 17243 | Unique IDs: 114
+Processed 900 frames | Detections: 18509 | Unique IDs: 118
+Processed 950 frames | Detections: 19277 | Unique IDs: 120
+Processed 1000 frames | Detections: 19881 | Unique IDs: 122
+Processed 1050 frames | Detections: 20373 | Unique IDs: 126
+Processed 1100 frames | Detections: 21014 | Unique IDs: 129
+Processed 1150 frames | Detections: 21715 | Unique IDs: 132
+Processed 1200 frames | Detections: 22224 | Unique IDs: 136
+Processed 1250 frames | Detections: 22987 | Unique IDs: 142
+Processed 1300 frames | Detections: 24165 | Unique IDs: 150
+Processed 1350 frames | Detections: 25293 | Unique IDs: 157
+Processed 1400 frames | Detections: 26144 | Unique IDs: 164
+Processed 1450 frames | Detections: 27042 | Unique IDs: 167
+Processed 1500 frames | Detections: 28091 | Unique IDs: 173
+Processed 1550 frames | Detections: 29110 | Unique IDs: 177
+Processed 1600 frames | Detections: 30126 | Unique IDs: 183
+Processed 1650 frames | Detections: 31159 | Unique IDs: 189
+Processed 1700 frames | Detections: 32143 | Unique IDs: 194
+Processed 1750 frames | Detections: 33328 | Unique IDs: 201
+Processed 1800 frames | Detections: 34481 | Unique IDs: 207
+Processed 1850 frames | Detections: 35683 | Unique IDs: 211
+Processed 1900 frames | Detections: 36732 | Unique IDs: 215
+Processed 1950 frames | Detections: 37670 | Unique IDs: 220
+Processed 2000 frames | Detections: 38630 | Unique IDs: 221
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40761
+Frames processed     : 2030
+Ground-truth boxes   : 19295
+YOLO detections      : 39247
+Published observations: 12744
+Unique track IDs     : 222
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 10645
+FP                   : 1033
+Ignored predictions  : 1066
+FN                   : 8650
+Precision            : 0.9115
+Recall               : 0.5517
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4885
+MOTP                 : 0.7829
+IDF1                 : 0.3728
+ID Precision         : 0.4943
+ID Recall            : 0.2992
+ID Switches          : 187
+Fragmentations       : 324
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 161.08 seconds
+Pipeline throughput  : 12.60 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40761_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40761_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40762
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40762
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40762.xml
+FPS                  : 30.0
+Ground-truth boxes   : 14605
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 820 | Unique IDs: 3
+Processed 100 frames | Detections: 1738 | Unique IDs: 7
+Processed 150 frames | Detections: 2791 | Unique IDs: 11
+Processed 200 frames | Detections: 3607 | Unique IDs: 17
+Processed 250 frames | Detections: 4521 | Unique IDs: 20
+Processed 300 frames | Detections: 5328 | Unique IDs: 22
+Processed 350 frames | Detections: 6183 | Unique IDs: 26
+Processed 400 frames | Detections: 7042 | Unique IDs: 29
+Processed 450 frames | Detections: 7928 | Unique IDs: 30
+Processed 500 frames | Detections: 8795 | Unique IDs: 33
+Processed 550 frames | Detections: 9665 | Unique IDs: 35
+Processed 600 frames | Detections: 10513 | Unique IDs: 37
+Processed 650 frames | Detections: 11270 | Unique IDs: 40
+Processed 700 frames | Detections: 12043 | Unique IDs: 45
+Processed 750 frames | Detections: 13033 | Unique IDs: 48
+Processed 800 frames | Detections: 14004 | Unique IDs: 51
+Processed 850 frames | Detections: 15041 | Unique IDs: 52
+Processed 900 frames | Detections: 16183 | Unique IDs: 58
+Processed 950 frames | Detections: 17360 | Unique IDs: 66
+Processed 1000 frames | Detections: 18546 | Unique IDs: 71
+Processed 1050 frames | Detections: 19822 | Unique IDs: 78
+Processed 1100 frames | Detections: 20953 | Unique IDs: 85
+Processed 1150 frames | Detections: 22225 | Unique IDs: 88
+Processed 1200 frames | Detections: 23464 | Unique IDs: 95
+Processed 1250 frames | Detections: 24544 | Unique IDs: 98
+Processed 1300 frames | Detections: 25717 | Unique IDs: 109
+Processed 1350 frames | Detections: 26801 | Unique IDs: 115
+Processed 1400 frames | Detections: 27876 | Unique IDs: 119
+Processed 1450 frames | Detections: 28870 | Unique IDs: 124
+Processed 1500 frames | Detections: 29979 | Unique IDs: 130
+Processed 1550 frames | Detections: 31053 | Unique IDs: 136
+Processed 1600 frames | Detections: 32174 | Unique IDs: 141
+Processed 1650 frames | Detections: 33310 | Unique IDs: 145
+Processed 1700 frames | Detections: 34517 | Unique IDs: 148
+Processed 1750 frames | Detections: 35640 | Unique IDs: 152
+Processed 1800 frames | Detections: 36902 | Unique IDs: 156
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40762
+Frames processed     : 1825
+Ground-truth boxes   : 14605
+YOLO detections      : 37483
+Published observations: 13063
+Unique track IDs     : 161
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 9791
+FP                   : 860
+Ignored predictions  : 2412
+FN                   : 4814
+Precision            : 0.9193
+Recall               : 0.6704
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6076
+MOTP                 : 0.7910
+IDF1                 : 0.6112
+ID Precision         : 0.7246
+ID Recall            : 0.5284
+ID Switches          : 57
+Fragmentations       : 123
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 142.76 seconds
+Pipeline throughput  : 12.78 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40762_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40762_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40763
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40763
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40763.xml
+FPS                  : 30.0
+Ground-truth boxes   : 9714
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1150 | Unique IDs: 8
+Processed 100 frames | Detections: 2092 | Unique IDs: 14
+Processed 150 frames | Detections: 3050 | Unique IDs: 20
+Processed 200 frames | Detections: 4134 | Unique IDs: 27
+Processed 250 frames | Detections: 4986 | Unique IDs: 30
+Processed 300 frames | Detections: 5994 | Unique IDs: 37
+Processed 350 frames | Detections: 7238 | Unique IDs: 44
+Processed 400 frames | Detections: 8389 | Unique IDs: 52
+Processed 450 frames | Detections: 9707 | Unique IDs: 58
+Processed 500 frames | Detections: 10911 | Unique IDs: 66
+Processed 550 frames | Detections: 11980 | Unique IDs: 73
+Processed 600 frames | Detections: 12904 | Unique IDs: 74
+Processed 650 frames | Detections: 13755 | Unique IDs: 75
+Processed 700 frames | Detections: 14720 | Unique IDs: 80
+Processed 750 frames | Detections: 15634 | Unique IDs: 85
+Processed 800 frames | Detections: 16476 | Unique IDs: 86
+Processed 850 frames | Detections: 17242 | Unique IDs: 88
+Processed 900 frames | Detections: 17962 | Unique IDs: 89
+Processed 950 frames | Detections: 18783 | Unique IDs: 95
+Processed 1000 frames | Detections: 19731 | Unique IDs: 100
+Processed 1050 frames | Detections: 20717 | Unique IDs: 107
+Processed 1100 frames | Detections: 21624 | Unique IDs: 112
+Processed 1150 frames | Detections: 22432 | Unique IDs: 114
+Processed 1200 frames | Detections: 23271 | Unique IDs: 119
+Processed 1250 frames | Detections: 23923 | Unique IDs: 126
+Processed 1300 frames | Detections: 24647 | Unique IDs: 128
+Processed 1350 frames | Detections: 25216 | Unique IDs: 132
+Processed 1400 frames | Detections: 25846 | Unique IDs: 134
+Processed 1450 frames | Detections: 26394 | Unique IDs: 138
+Processed 1500 frames | Detections: 27170 | Unique IDs: 139
+Processed 1550 frames | Detections: 27923 | Unique IDs: 142
+Processed 1600 frames | Detections: 28594 | Unique IDs: 146
+Processed 1650 frames | Detections: 29312 | Unique IDs: 147
+Processed 1700 frames | Detections: 29999 | Unique IDs: 151
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40763
+Frames processed     : 1741
+Ground-truth boxes   : 9714
+YOLO detections      : 30475
+Published observations: 8960
+Unique track IDs     : 152
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 6734
+FP                   : 686
+Ignored predictions  : 1520
+FN                   : 2980
+Precision            : 0.9075
+Recall               : 0.6932
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6152
+MOTP                 : 0.7580
+IDF1                 : 0.5175
+ID Precision         : 0.5974
+ID Recall            : 0.4564
+ID Switches          : 72
+Fragmentations       : 148
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 136.83 seconds
+Pipeline throughput  : 12.72 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40763_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40763_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40771
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40771
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40771.xml
+FPS                  : 30.0
+Ground-truth boxes   : 10700
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1515 | Unique IDs: 20
+Processed 100 frames | Detections: 3175 | Unique IDs: 27
+Processed 150 frames | Detections: 4993 | Unique IDs: 36
+Processed 200 frames | Detections: 6730 | Unique IDs: 42
+Processed 250 frames | Detections: 8282 | Unique IDs: 48
+Processed 300 frames | Detections: 9733 | Unique IDs: 57
+Processed 350 frames | Detections: 11349 | Unique IDs: 62
+Processed 400 frames | Detections: 12814 | Unique IDs: 65
+Processed 450 frames | Detections: 14305 | Unique IDs: 73
+Processed 500 frames | Detections: 15525 | Unique IDs: 79
+Processed 550 frames | Detections: 16545 | Unique IDs: 83
+Processed 600 frames | Detections: 17561 | Unique IDs: 88
+Processed 650 frames | Detections: 18562 | Unique IDs: 90
+Processed 700 frames | Detections: 19660 | Unique IDs: 97
+Processed 750 frames | Detections: 20516 | Unique IDs: 101
+Processed 800 frames | Detections: 21278 | Unique IDs: 105
+Processed 850 frames | Detections: 22084 | Unique IDs: 106
+Processed 900 frames | Detections: 23013 | Unique IDs: 108
+Processed 950 frames | Detections: 24103 | Unique IDs: 111
+Processed 1000 frames | Detections: 25231 | Unique IDs: 115
+Processed 1050 frames | Detections: 26310 | Unique IDs: 117
+Processed 1100 frames | Detections: 27471 | Unique IDs: 118
+Processed 1150 frames | Detections: 28451 | Unique IDs: 122
+Processed 1200 frames | Detections: 29496 | Unique IDs: 125
+Processed 1250 frames | Detections: 30524 | Unique IDs: 131
+Processed 1300 frames | Detections: 31634 | Unique IDs: 135
+Processed 1350 frames | Detections: 32676 | Unique IDs: 136
+Processed 1400 frames | Detections: 33712 | Unique IDs: 138
+Processed 1450 frames | Detections: 34915 | Unique IDs: 143
+Processed 1500 frames | Detections: 36143 | Unique IDs: 148
+Processed 1550 frames | Detections: 37336 | Unique IDs: 149
+Processed 1600 frames | Detections: 38436 | Unique IDs: 153
+Processed 1650 frames | Detections: 39412 | Unique IDs: 154
+Processed 1700 frames | Detections: 40303 | Unique IDs: 157
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40771
+Frames processed     : 1720
+Ground-truth boxes   : 10700
+YOLO detections      : 40641
+Published observations: 16179
+Unique track IDs     : 159
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 9837
+FP                   : 1287
+Ignored predictions  : 5055
+FN                   : 863
+Precision            : 0.8843
+Recall               : 0.9193
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.7949
+MOTP                 : 0.8321
+IDF1                 : 0.8889
+ID Precision         : 0.8720
+ID Recall            : 0.9065
+ID Switches          : 45
+Fragmentations       : 50
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 134.47 seconds
+Pipeline throughput  : 12.79 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40771_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40771_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40772
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40772
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40772.xml
+FPS                  : 30.0
+Ground-truth boxes   : 14909
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 710 | Unique IDs: 1
+Processed 100 frames | Detections: 1465 | Unique IDs: 1
+Processed 150 frames | Detections: 2323 | Unique IDs: 2
+Processed 200 frames | Detections: 3185 | Unique IDs: 4
+Processed 250 frames | Detections: 4129 | Unique IDs: 6
+Processed 300 frames | Detections: 5001 | Unique IDs: 7
+Processed 350 frames | Detections: 5872 | Unique IDs: 10
+Processed 400 frames | Detections: 6741 | Unique IDs: 10
+Processed 450 frames | Detections: 7631 | Unique IDs: 11
+Processed 500 frames | Detections: 8534 | Unique IDs: 11
+Processed 550 frames | Detections: 9339 | Unique IDs: 13
+Processed 600 frames | Detections: 10133 | Unique IDs: 14
+Processed 650 frames | Detections: 10886 | Unique IDs: 17
+Processed 700 frames | Detections: 11738 | Unique IDs: 17
+Processed 750 frames | Detections: 12614 | Unique IDs: 23
+Processed 800 frames | Detections: 13597 | Unique IDs: 27
+Processed 850 frames | Detections: 14786 | Unique IDs: 34
+Processed 900 frames | Detections: 16099 | Unique IDs: 37
+Processed 950 frames | Detections: 17656 | Unique IDs: 44
+Processed 1000 frames | Detections: 19286 | Unique IDs: 51
+Processed 1050 frames | Detections: 21039 | Unique IDs: 56
+Processed 1100 frames | Detections: 22888 | Unique IDs: 64
+Processed 1150 frames | Detections: 24583 | Unique IDs: 71
+Processed 1200 frames | Detections: 26123 | Unique IDs: 79
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40772
+Frames processed     : 1200
+Ground-truth boxes   : 14909
+YOLO detections      : 26123
+Published observations: 10136
+Unique track IDs     : 79
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 7913
+FP                   : 734
+Ignored predictions  : 1489
+FN                   : 6996
+Precision            : 0.9151
+Recall               : 0.5308
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4814
+MOTP                 : 0.8535
+IDF1                 : 0.6709
+ID Precision         : 0.9138
+ID Recall            : 0.5300
+ID Switches          : 2
+Fragmentations       : 12
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 96.10 seconds
+Pipeline throughput  : 12.49 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40772_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40772_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40773
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40773
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40773.xml
+FPS                  : 30.0
+Ground-truth boxes   : 7681
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 669 | Unique IDs: 4
+Processed 100 frames | Detections: 1333 | Unique IDs: 6
+Processed 150 frames | Detections: 1964 | Unique IDs: 7
+Processed 200 frames | Detections: 2731 | Unique IDs: 11
+Processed 250 frames | Detections: 3287 | Unique IDs: 12
+Processed 300 frames | Detections: 3913 | Unique IDs: 16
+Processed 350 frames | Detections: 4626 | Unique IDs: 18
+Processed 400 frames | Detections: 5349 | Unique IDs: 20
+Processed 450 frames | Detections: 6053 | Unique IDs: 20
+Processed 500 frames | Detections: 6693 | Unique IDs: 23
+Processed 550 frames | Detections: 7386 | Unique IDs: 27
+Processed 600 frames | Detections: 8164 | Unique IDs: 32
+Processed 650 frames | Detections: 9072 | Unique IDs: 34
+Processed 700 frames | Detections: 10048 | Unique IDs: 40
+Processed 750 frames | Detections: 10926 | Unique IDs: 43
+Processed 800 frames | Detections: 11901 | Unique IDs: 48
+Processed 850 frames | Detections: 13056 | Unique IDs: 53
+Processed 900 frames | Detections: 13927 | Unique IDs: 56
+Processed 950 frames | Detections: 14834 | Unique IDs: 58
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40773
+Frames processed     : 985
+Ground-truth boxes   : 7681
+YOLO detections      : 15488
+Published observations: 6267
+Unique track IDs     : 60
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 5291
+FP                   : 433
+Ignored predictions  : 543
+FN                   : 2390
+Precision            : 0.9244
+Recall               : 0.6888
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6304
+MOTP                 : 0.8509
+IDF1                 : 0.7414
+ID Precision         : 0.8681
+ID Recall            : 0.6469
+ID Switches          : 16
+Fragmentations       : 32
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 78.09 seconds
+Pipeline throughput  : 12.61 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40773_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40773_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40774
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40774
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40774.xml
+FPS                  : 30.0
+Ground-truth boxes   : 4895
+Ignored regions      : 4
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1055 | Unique IDs: 7
+Processed 100 frames | Detections: 1984 | Unique IDs: 7
+Processed 150 frames | Detections: 3085 | Unique IDs: 11
+Processed 200 frames | Detections: 4230 | Unique IDs: 17
+Processed 250 frames | Detections: 5321 | Unique IDs: 19
+Processed 300 frames | Detections: 6575 | Unique IDs: 19
+Processed 350 frames | Detections: 7993 | Unique IDs: 21
+Processed 400 frames | Detections: 9204 | Unique IDs: 26
+Processed 450 frames | Detections: 10580 | Unique IDs: 30
+Processed 500 frames | Detections: 11710 | Unique IDs: 31
+Processed 550 frames | Detections: 12817 | Unique IDs: 33
+Processed 600 frames | Detections: 13875 | Unique IDs: 35
+Processed 650 frames | Detections: 14909 | Unique IDs: 36
+Processed 700 frames | Detections: 15965 | Unique IDs: 40
+Processed 750 frames | Detections: 16912 | Unique IDs: 41
+Processed 800 frames | Detections: 17743 | Unique IDs: 43
+Processed 850 frames | Detections: 18554 | Unique IDs: 43
+Processed 900 frames | Detections: 19446 | Unique IDs: 45
+Processed 950 frames | Detections: 20226 | Unique IDs: 45
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40774
+Frames processed     : 950
+Ground-truth boxes   : 4895
+YOLO detections      : 20226
+Published observations: 7281
+Unique track IDs     : 45
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 4628
+FP                   : 1314
+Ignored predictions  : 1339
+FN                   : 267
+Precision            : 0.7789
+Recall               : 0.9455
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6768
+MOTP                 : 0.8719
+IDF1                 : 0.8238
+ID Precision         : 0.7513
+ID Recall            : 0.9120
+ID Switches          : 1
+Fragmentations       : 11
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 75.54 seconds
+Pipeline throughput  : 12.58 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40774_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40774_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40775
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40775
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40775.xml
+FPS                  : 30.0
+Ground-truth boxes   : 10688
+Ignored regions      : 6
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1733 | Unique IDs: 21
+Processed 100 frames | Detections: 3361 | Unique IDs: 34
+Processed 150 frames | Detections: 4980 | Unique IDs: 38
+Processed 200 frames | Detections: 6623 | Unique IDs: 52
+Processed 250 frames | Detections: 8309 | Unique IDs: 60
+Processed 300 frames | Detections: 9909 | Unique IDs: 65
+Processed 350 frames | Detections: 11316 | Unique IDs: 75
+Processed 400 frames | Detections: 12757 | Unique IDs: 82
+Processed 450 frames | Detections: 13966 | Unique IDs: 86
+Processed 500 frames | Detections: 15030 | Unique IDs: 92
+Processed 550 frames | Detections: 15963 | Unique IDs: 94
+Processed 600 frames | Detections: 16806 | Unique IDs: 95
+Processed 650 frames | Detections: 17769 | Unique IDs: 99
+Processed 700 frames | Detections: 19082 | Unique IDs: 107
+Processed 750 frames | Detections: 20285 | Unique IDs: 112
+Processed 800 frames | Detections: 21492 | Unique IDs: 118
+Processed 850 frames | Detections: 22386 | Unique IDs: 121
+Processed 900 frames | Detections: 23192 | Unique IDs: 122
+Processed 950 frames | Detections: 23992 | Unique IDs: 122
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40775
+Frames processed     : 975
+Ground-truth boxes   : 10688
+YOLO detections      : 24399
+Published observations: 10389
+Unique track IDs     : 124
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 7293
+FP                   : 779
+Ignored predictions  : 2317
+FN                   : 3395
+Precision            : 0.9035
+Recall               : 0.6824
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6047
+MOTP                 : 0.8479
+IDF1                 : 0.7593
+ID Precision         : 0.8823
+ID Recall            : 0.6664
+ID Switches          : 51
+Fragmentations       : 59
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 79.52 seconds
+Pipeline throughput  : 12.26 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40775_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40775_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40792
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40792
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40792.xml
+FPS                  : 30.0
+Ground-truth boxes   : 11774
+Ignored regions      : 4
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1039 | Unique IDs: 6
+Processed 100 frames | Detections: 2019 | Unique IDs: 8
+Processed 150 frames | Detections: 2959 | Unique IDs: 12
+Processed 200 frames | Detections: 3840 | Unique IDs: 15
+Processed 250 frames | Detections: 4901 | Unique IDs: 21
+Processed 300 frames | Detections: 5623 | Unique IDs: 23
+Processed 350 frames | Detections: 6874 | Unique IDs: 28
+Processed 400 frames | Detections: 8013 | Unique IDs: 35
+Processed 450 frames | Detections: 9038 | Unique IDs: 39
+Processed 500 frames | Detections: 9785 | Unique IDs: 39
+Processed 550 frames | Detections: 10340 | Unique IDs: 40
+Processed 600 frames | Detections: 10843 | Unique IDs: 41
+Processed 650 frames | Detections: 11471 | Unique IDs: 43
+Processed 700 frames | Detections: 12170 | Unique IDs: 44
+Processed 750 frames | Detections: 12977 | Unique IDs: 46
+Processed 800 frames | Detections: 13765 | Unique IDs: 46
+Processed 850 frames | Detections: 14612 | Unique IDs: 48
+Processed 900 frames | Detections: 15462 | Unique IDs: 50
+Processed 950 frames | Detections: 16415 | Unique IDs: 56
+Processed 1000 frames | Detections: 17482 | Unique IDs: 62
+Processed 1050 frames | Detections: 18615 | Unique IDs: 66
+Processed 1100 frames | Detections: 19750 | Unique IDs: 67
+Processed 1150 frames | Detections: 20868 | Unique IDs: 69
+Processed 1200 frames | Detections: 22091 | Unique IDs: 72
+Processed 1250 frames | Detections: 23183 | Unique IDs: 75
+Processed 1300 frames | Detections: 24558 | Unique IDs: 77
+Processed 1350 frames | Detections: 25735 | Unique IDs: 78
+Processed 1400 frames | Detections: 26988 | Unique IDs: 81
+Processed 1450 frames | Detections: 28446 | Unique IDs: 84
+Processed 1500 frames | Detections: 29730 | Unique IDs: 86
+Processed 1550 frames | Detections: 30970 | Unique IDs: 87
+Processed 1600 frames | Detections: 32281 | Unique IDs: 87
+Processed 1650 frames | Detections: 33681 | Unique IDs: 90
+Processed 1700 frames | Detections: 35097 | Unique IDs: 92
+Processed 1750 frames | Detections: 36421 | Unique IDs: 95
+Processed 1800 frames | Detections: 37827 | Unique IDs: 96
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40792
+Frames processed     : 1810
+Ground-truth boxes   : 11774
+YOLO detections      : 38135
+Published observations: 12156
+Unique track IDs     : 97
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 9065
+FP                   : 1822
+Ignored predictions  : 1269
+FN                   : 2709
+Precision            : 0.8326
+Recall               : 0.7699
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6129
+MOTP                 : 0.8607
+IDF1                 : 0.7115
+ID Precision         : 0.7405
+ID Recall            : 0.6847
+ID Switches          : 27
+Fragmentations       : 39
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 145.06 seconds
+Pipeline throughput  : 12.48 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40792_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40792_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40793
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40793
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40793.xml
+FPS                  : 30.0
+Ground-truth boxes   : 17310
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1454 | Unique IDs: 3
+Processed 100 frames | Detections: 2824 | Unique IDs: 5
+Processed 150 frames | Detections: 4300 | Unique IDs: 6
+Processed 200 frames | Detections: 5901 | Unique IDs: 8
+Processed 250 frames | Detections: 7387 | Unique IDs: 8
+Processed 300 frames | Detections: 8938 | Unique IDs: 9
+Processed 350 frames | Detections: 10474 | Unique IDs: 10
+Processed 400 frames | Detections: 12084 | Unique IDs: 14
+Processed 450 frames | Detections: 13664 | Unique IDs: 19
+Processed 500 frames | Detections: 15219 | Unique IDs: 26
+Processed 550 frames | Detections: 16766 | Unique IDs: 36
+Processed 600 frames | Detections: 18615 | Unique IDs: 47
+Processed 650 frames | Detections: 20256 | Unique IDs: 54
+Processed 700 frames | Detections: 21921 | Unique IDs: 62
+Processed 750 frames | Detections: 23476 | Unique IDs: 70
+Processed 800 frames | Detections: 24898 | Unique IDs: 80
+Processed 850 frames | Detections: 26244 | Unique IDs: 85
+Processed 900 frames | Detections: 27562 | Unique IDs: 90
+Processed 950 frames | Detections: 28937 | Unique IDs: 95
+Processed 1000 frames | Detections: 30067 | Unique IDs: 97
+Processed 1050 frames | Detections: 31103 | Unique IDs: 104
+Processed 1100 frames | Detections: 32094 | Unique IDs: 111
+Processed 1150 frames | Detections: 33369 | Unique IDs: 114
+Processed 1200 frames | Detections: 34550 | Unique IDs: 118
+Processed 1250 frames | Detections: 35692 | Unique IDs: 123
+Processed 1300 frames | Detections: 36912 | Unique IDs: 129
+Processed 1350 frames | Detections: 38086 | Unique IDs: 136
+Processed 1400 frames | Detections: 39374 | Unique IDs: 137
+Processed 1450 frames | Detections: 40510 | Unique IDs: 144
+Processed 1500 frames | Detections: 41608 | Unique IDs: 147
+Processed 1550 frames | Detections: 42515 | Unique IDs: 149
+Processed 1600 frames | Detections: 43377 | Unique IDs: 153
+Processed 1650 frames | Detections: 44240 | Unique IDs: 155
+Processed 1700 frames | Detections: 44926 | Unique IDs: 156
+Processed 1750 frames | Detections: 45493 | Unique IDs: 156
+Processed 1800 frames | Detections: 46255 | Unique IDs: 160
+Processed 1850 frames | Detections: 47197 | Unique IDs: 162
+Processed 1900 frames | Detections: 48016 | Unique IDs: 165
+Processed 1950 frames | Detections: 48860 | Unique IDs: 169
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40793
+Frames processed     : 1959
+Ground-truth boxes   : 17310
+YOLO detections      : 48996
+Published observations: 17500
+Unique track IDs     : 169
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 12051
+FP                   : 3657
+Ignored predictions  : 1789
+FN                   : 5259
+Precision            : 0.7672
+Recall               : 0.6962
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4828
+MOTP                 : 0.8307
+IDF1                 : 0.6624
+ID Precision         : 0.6961
+ID Recall            : 0.6317
+ID Switches          : 36
+Fragmentations       : 92
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 159.10 seconds
+Pipeline throughput  : 12.31 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40793_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40793_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40851
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40851
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40851.xml
+FPS                  : 30.0
+Ground-truth boxes   : 15096
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1943 | Unique IDs: 8
+Processed 100 frames | Detections: 3886 | Unique IDs: 12
+Processed 150 frames | Detections: 5840 | Unique IDs: 16
+Processed 200 frames | Detections: 7806 | Unique IDs: 18
+Processed 250 frames | Detections: 9804 | Unique IDs: 21
+Processed 300 frames | Detections: 11721 | Unique IDs: 27
+Processed 350 frames | Detections: 13514 | Unique IDs: 29
+Processed 400 frames | Detections: 15320 | Unique IDs: 32
+Processed 450 frames | Detections: 17367 | Unique IDs: 41
+Processed 500 frames | Detections: 19561 | Unique IDs: 45
+Processed 550 frames | Detections: 21787 | Unique IDs: 51
+Processed 600 frames | Detections: 24207 | Unique IDs: 62
+Processed 650 frames | Detections: 26527 | Unique IDs: 70
+Processed 700 frames | Detections: 28933 | Unique IDs: 80
+Processed 750 frames | Detections: 31247 | Unique IDs: 89
+Processed 800 frames | Detections: 33597 | Unique IDs: 93
+Processed 850 frames | Detections: 35876 | Unique IDs: 102
+Processed 900 frames | Detections: 38006 | Unique IDs: 111
+Processed 950 frames | Detections: 40328 | Unique IDs: 113
+Processed 1000 frames | Detections: 42649 | Unique IDs: 117
+Processed 1050 frames | Detections: 44626 | Unique IDs: 121
+Processed 1100 frames | Detections: 46554 | Unique IDs: 127
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40851
+Frames processed     : 1140
+Ground-truth boxes   : 15096
+YOLO detections      : 47849
+Published observations: 15082
+Unique track IDs     : 128
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 8066
+FP                   : 1565
+Ignored predictions  : 5451
+FN                   : 7030
+Precision            : 0.8375
+Recall               : 0.5343
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4296
+MOTP                 : 0.8385
+IDF1                 : 0.6274
+ID Precision         : 0.8054
+ID Recall            : 0.5138
+ID Switches          : 16
+Fragmentations       : 28
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 94.65 seconds
+Pipeline throughput  : 12.04 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40851_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40851_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40852
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40852
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40852.xml
+FPS                  : 30.0
+Ground-truth boxes   : 20167
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2251 | Unique IDs: 20
+Processed 100 frames | Detections: 4100 | Unique IDs: 27
+Processed 150 frames | Detections: 5999 | Unique IDs: 33
+Processed 200 frames | Detections: 8138 | Unique IDs: 36
+Processed 250 frames | Detections: 10377 | Unique IDs: 51
+Processed 300 frames | Detections: 12573 | Unique IDs: 61
+Processed 350 frames | Detections: 14578 | Unique IDs: 66
+Processed 400 frames | Detections: 16798 | Unique IDs: 71
+Processed 450 frames | Detections: 19082 | Unique IDs: 80
+Processed 500 frames | Detections: 21430 | Unique IDs: 94
+Processed 550 frames | Detections: 23700 | Unique IDs: 105
+Processed 600 frames | Detections: 25906 | Unique IDs: 113
+Processed 650 frames | Detections: 28277 | Unique IDs: 119
+Processed 700 frames | Detections: 30618 | Unique IDs: 133
+Processed 750 frames | Detections: 33045 | Unique IDs: 143
+Processed 800 frames | Detections: 35274 | Unique IDs: 151
+Processed 850 frames | Detections: 37562 | Unique IDs: 159
+Processed 900 frames | Detections: 39653 | Unique IDs: 164
+Processed 950 frames | Detections: 41504 | Unique IDs: 168
+Processed 1000 frames | Detections: 43234 | Unique IDs: 176
+Processed 1050 frames | Detections: 44977 | Unique IDs: 177
+Processed 1100 frames | Detections: 46770 | Unique IDs: 184
+Processed 1150 frames | Detections: 48461 | Unique IDs: 188
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40852
+Frames processed     : 1150
+Ground-truth boxes   : 20167
+YOLO detections      : 48461
+Published observations: 20195
+Unique track IDs     : 188
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 15792
+FP                   : 2352
+Ignored predictions  : 2051
+FN                   : 4375
+Precision            : 0.8704
+Recall               : 0.7831
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6622
+MOTP                 : 0.8309
+IDF1                 : 0.7463
+ID Precision         : 0.7879
+ID Recall            : 0.7088
+ID Switches          : 85
+Fragmentations       : 120
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 96.79 seconds
+Pipeline throughput  : 11.88 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40852_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40852_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40853
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40853
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40853.xml
+FPS                  : 30.0
+Ground-truth boxes   : 31667
+Ignored regions      : 2
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1742 | Unique IDs: 18
+Processed 100 frames | Detections: 3581 | Unique IDs: 29
+Processed 150 frames | Detections: 5628 | Unique IDs: 35
+Processed 200 frames | Detections: 7654 | Unique IDs: 44
+Processed 250 frames | Detections: 9678 | Unique IDs: 49
+Processed 300 frames | Detections: 11584 | Unique IDs: 57
+Processed 350 frames | Detections: 13596 | Unique IDs: 72
+Processed 400 frames | Detections: 15465 | Unique IDs: 80
+Processed 450 frames | Detections: 17243 | Unique IDs: 88
+Processed 500 frames | Detections: 19254 | Unique IDs: 97
+Processed 550 frames | Detections: 21548 | Unique IDs: 103
+Processed 600 frames | Detections: 23967 | Unique IDs: 117
+Processed 650 frames | Detections: 26226 | Unique IDs: 127
+Processed 700 frames | Detections: 28538 | Unique IDs: 133
+Processed 750 frames | Detections: 30873 | Unique IDs: 144
+Processed 800 frames | Detections: 33436 | Unique IDs: 153
+Processed 850 frames | Detections: 36023 | Unique IDs: 161
+Processed 900 frames | Detections: 38507 | Unique IDs: 168
+Processed 950 frames | Detections: 41061 | Unique IDs: 178
+Processed 1000 frames | Detections: 43383 | Unique IDs: 183
+Processed 1050 frames | Detections: 45601 | Unique IDs: 187
+Processed 1100 frames | Detections: 48257 | Unique IDs: 198
+Processed 1150 frames | Detections: 50910 | Unique IDs: 203
+Processed 1200 frames | Detections: 53479 | Unique IDs: 208
+Processed 1250 frames | Detections: 56035 | Unique IDs: 217
+Processed 1300 frames | Detections: 58643 | Unique IDs: 225
+Processed 1350 frames | Detections: 61030 | Unique IDs: 233
+Processed 1400 frames | Detections: 63129 | Unique IDs: 235
+Processed 1450 frames | Detections: 65401 | Unique IDs: 239
+Processed 1500 frames | Detections: 67530 | Unique IDs: 244
+Processed 1550 frames | Detections: 69651 | Unique IDs: 253
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40853
+Frames processed     : 1590
+Ground-truth boxes   : 31667
+YOLO detections      : 71312
+Published observations: 34780
+Unique track IDs     : 256
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 24799
+FP                   : 4494
+Ignored predictions  : 5487
+FN                   : 6868
+Precision            : 0.8466
+Recall               : 0.7831
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6386
+MOTP                 : 0.8418
+IDF1                 : 0.7237
+ID Precision         : 0.7530
+ID Recall            : 0.6965
+ID Switches          : 84
+Fragmentations       : 135
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 133.76 seconds
+Pipeline throughput  : 11.89 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40853_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40853_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40854
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40854
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40854.xml
+FPS                  : 30.0
+Ground-truth boxes   : 19452
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1664 | Unique IDs: 17
+Processed 100 frames | Detections: 3683 | Unique IDs: 28
+Processed 150 frames | Detections: 5744 | Unique IDs: 39
+Processed 200 frames | Detections: 8147 | Unique IDs: 46
+Processed 250 frames | Detections: 10598 | Unique IDs: 58
+Processed 300 frames | Detections: 13262 | Unique IDs: 66
+Processed 350 frames | Detections: 15986 | Unique IDs: 71
+Processed 400 frames | Detections: 18844 | Unique IDs: 80
+Processed 450 frames | Detections: 21536 | Unique IDs: 94
+Processed 500 frames | Detections: 24037 | Unique IDs: 102
+Processed 550 frames | Detections: 26493 | Unique IDs: 107
+Processed 600 frames | Detections: 28624 | Unique IDs: 113
+Processed 650 frames | Detections: 30746 | Unique IDs: 121
+Processed 700 frames | Detections: 33129 | Unique IDs: 126
+Processed 750 frames | Detections: 35301 | Unique IDs: 133
+Processed 800 frames | Detections: 37763 | Unique IDs: 141
+Processed 850 frames | Detections: 40079 | Unique IDs: 148
+Processed 900 frames | Detections: 42093 | Unique IDs: 154
+Processed 950 frames | Detections: 44144 | Unique IDs: 156
+Processed 1000 frames | Detections: 46365 | Unique IDs: 159
+Processed 1050 frames | Detections: 48354 | Unique IDs: 164
+Processed 1100 frames | Detections: 50501 | Unique IDs: 168
+Processed 1150 frames | Detections: 52612 | Unique IDs: 170
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40854
+Frames processed     : 1195
+Ground-truth boxes   : 19452
+YOLO detections      : 54599
+Published observations: 23365
+Unique track IDs     : 177
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 16410
+FP                   : 2118
+Ignored predictions  : 4837
+FN                   : 3042
+Precision            : 0.8857
+Recall               : 0.8436
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.7330
+MOTP                 : 0.8426
+IDF1                 : 0.8585
+ID Precision         : 0.8799
+ID Recall            : 0.8381
+ID Switches          : 33
+Fragmentations       : 69
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 98.89 seconds
+Pipeline throughput  : 12.08 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40854_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40854_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40855
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40855
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40855.xml
+FPS                  : 30.0
+Ground-truth boxes   : 29614
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2763 | Unique IDs: 24
+Processed 100 frames | Detections: 5629 | Unique IDs: 33
+Processed 150 frames | Detections: 8589 | Unique IDs: 43
+Processed 200 frames | Detections: 11273 | Unique IDs: 51
+Processed 250 frames | Detections: 13949 | Unique IDs: 56
+Processed 300 frames | Detections: 16432 | Unique IDs: 63
+Processed 350 frames | Detections: 18977 | Unique IDs: 74
+Processed 400 frames | Detections: 21396 | Unique IDs: 81
+Processed 450 frames | Detections: 23819 | Unique IDs: 87
+Processed 500 frames | Detections: 26170 | Unique IDs: 93
+Processed 550 frames | Detections: 28451 | Unique IDs: 101
+Processed 600 frames | Detections: 30596 | Unique IDs: 108
+Processed 650 frames | Detections: 32655 | Unique IDs: 110
+Processed 700 frames | Detections: 34607 | Unique IDs: 113
+Processed 750 frames | Detections: 36585 | Unique IDs: 114
+Processed 800 frames | Detections: 38498 | Unique IDs: 118
+Processed 850 frames | Detections: 40435 | Unique IDs: 124
+Processed 900 frames | Detections: 42272 | Unique IDs: 130
+Processed 950 frames | Detections: 44132 | Unique IDs: 134
+Processed 1000 frames | Detections: 45896 | Unique IDs: 136
+Processed 1050 frames | Detections: 47681 | Unique IDs: 138
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40855
+Frames processed     : 1090
+Ground-truth boxes   : 29614
+YOLO detections      : 49172
+Published observations: 18578
+Unique track IDs     : 141
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 13003
+FP                   : 1378
+Ignored predictions  : 4197
+FN                   : 16611
+Precision            : 0.9042
+Recall               : 0.4391
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.3914
+MOTP                 : 0.8451
+IDF1                 : 0.5341
+ID Precision         : 0.8170
+ID Recall            : 0.3967
+ID Switches          : 34
+Fragmentations       : 69
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 92.30 seconds
+Pipeline throughput  : 11.81 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40855_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40855_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40863
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40863
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40863.xml
+FPS                  : 30.0
+Ground-truth boxes   : 31192
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2266 | Unique IDs: 11
+Processed 100 frames | Detections: 4605 | Unique IDs: 26
+Processed 150 frames | Detections: 6791 | Unique IDs: 31
+Processed 200 frames | Detections: 9001 | Unique IDs: 39
+Processed 250 frames | Detections: 11207 | Unique IDs: 47
+Processed 300 frames | Detections: 13494 | Unique IDs: 52
+Processed 350 frames | Detections: 15783 | Unique IDs: 58
+Processed 400 frames | Detections: 17974 | Unique IDs: 65
+Processed 450 frames | Detections: 20207 | Unique IDs: 70
+Processed 500 frames | Detections: 22266 | Unique IDs: 74
+Processed 550 frames | Detections: 24459 | Unique IDs: 84
+Processed 600 frames | Detections: 26763 | Unique IDs: 87
+Processed 650 frames | Detections: 28753 | Unique IDs: 92
+Processed 700 frames | Detections: 30706 | Unique IDs: 92
+Processed 750 frames | Detections: 32687 | Unique IDs: 95
+Processed 800 frames | Detections: 34633 | Unique IDs: 98
+Processed 850 frames | Detections: 36434 | Unique IDs: 100
+Processed 900 frames | Detections: 38241 | Unique IDs: 103
+Processed 950 frames | Detections: 40109 | Unique IDs: 106
+Processed 1000 frames | Detections: 41906 | Unique IDs: 108
+Processed 1050 frames | Detections: 43706 | Unique IDs: 110
+Processed 1100 frames | Detections: 45788 | Unique IDs: 112
+Processed 1150 frames | Detections: 47787 | Unique IDs: 115
+Processed 1200 frames | Detections: 49973 | Unique IDs: 118
+Processed 1250 frames | Detections: 52061 | Unique IDs: 124
+Processed 1300 frames | Detections: 54105 | Unique IDs: 127
+Processed 1350 frames | Detections: 56073 | Unique IDs: 128
+Processed 1400 frames | Detections: 58043 | Unique IDs: 131
+Processed 1450 frames | Detections: 60105 | Unique IDs: 136
+Processed 1500 frames | Detections: 62012 | Unique IDs: 148
+Processed 1550 frames | Detections: 63853 | Unique IDs: 161
+Processed 1600 frames | Detections: 65581 | Unique IDs: 166
+Processed 1650 frames | Detections: 67600 | Unique IDs: 175
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40863
+Frames processed     : 1670
+Ground-truth boxes   : 31192
+YOLO detections      : 68519
+Published observations: 15779
+Unique track IDs     : 181
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 8814
+FP                   : 2342
+Ignored predictions  : 4623
+FN                   : 22378
+Precision            : 0.7901
+Recall               : 0.2826
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.2061
+MOTP                 : 0.8734
+IDF1                 : 0.3499
+ID Precision         : 0.6640
+ID Recall            : 0.2375
+ID Switches          : 43
+Fragmentations       : 78
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 139.19 seconds
+Pipeline throughput  : 12.00 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40863_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40863_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40864
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40864
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40864.xml
+FPS                  : 30.0
+Ground-truth boxes   : 41747
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2224 | Unique IDs: 26
+Processed 100 frames | Detections: 4409 | Unique IDs: 39
+Processed 150 frames | Detections: 6484 | Unique IDs: 55
+Processed 200 frames | Detections: 8516 | Unique IDs: 69
+Processed 250 frames | Detections: 10722 | Unique IDs: 75
+Processed 300 frames | Detections: 12993 | Unique IDs: 82
+Processed 350 frames | Detections: 15202 | Unique IDs: 89
+Processed 400 frames | Detections: 17400 | Unique IDs: 99
+Processed 450 frames | Detections: 19479 | Unique IDs: 108
+Processed 500 frames | Detections: 21822 | Unique IDs: 115
+Processed 550 frames | Detections: 23985 | Unique IDs: 126
+Processed 600 frames | Detections: 26132 | Unique IDs: 133
+Processed 650 frames | Detections: 28209 | Unique IDs: 142
+Processed 700 frames | Detections: 30200 | Unique IDs: 147
+Processed 750 frames | Detections: 32258 | Unique IDs: 155
+Processed 800 frames | Detections: 34193 | Unique IDs: 159
+Processed 850 frames | Detections: 36145 | Unique IDs: 163
+Processed 900 frames | Detections: 38238 | Unique IDs: 167
+Processed 950 frames | Detections: 40344 | Unique IDs: 170
+Processed 1000 frames | Detections: 42300 | Unique IDs: 177
+Processed 1050 frames | Detections: 44389 | Unique IDs: 181
+Processed 1100 frames | Detections: 46403 | Unique IDs: 188
+Processed 1150 frames | Detections: 48396 | Unique IDs: 193
+Processed 1200 frames | Detections: 50567 | Unique IDs: 200
+Processed 1250 frames | Detections: 52824 | Unique IDs: 205
+Processed 1300 frames | Detections: 54948 | Unique IDs: 208
+Processed 1350 frames | Detections: 57035 | Unique IDs: 216
+Processed 1400 frames | Detections: 58826 | Unique IDs: 222
+Processed 1450 frames | Detections: 60649 | Unique IDs: 229
+Processed 1500 frames | Detections: 62528 | Unique IDs: 234
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40864
+Frames processed     : 1515
+Ground-truth boxes   : 41747
+YOLO detections      : 63119
+Published observations: 28318
+Unique track IDs     : 236
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 23774
+FP                   : 2285
+Ignored predictions  : 2259
+FN                   : 17973
+Precision            : 0.9123
+Recall               : 0.5695
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.5122
+MOTP                 : 0.8512
+IDF1                 : 0.5261
+ID Precision         : 0.6845
+ID Recall            : 0.4273
+ID Switches          : 107
+Fragmentations       : 189
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 128.11 seconds
+Pipeline throughput  : 11.83 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40864_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40864_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40891
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40891
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40891.xml
+FPS                  : 30.0
+Ground-truth boxes   : 26879
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2294 | Unique IDs: 17
+Processed 100 frames | Detections: 4752 | Unique IDs: 25
+Processed 150 frames | Detections: 7225 | Unique IDs: 30
+Processed 200 frames | Detections: 9454 | Unique IDs: 32
+Processed 250 frames | Detections: 11809 | Unique IDs: 38
+Processed 300 frames | Detections: 14064 | Unique IDs: 46
+Processed 350 frames | Detections: 16384 | Unique IDs: 53
+Processed 400 frames | Detections: 18561 | Unique IDs: 55
+Processed 450 frames | Detections: 20568 | Unique IDs: 59
+Processed 500 frames | Detections: 22727 | Unique IDs: 67
+Processed 550 frames | Detections: 24853 | Unique IDs: 72
+Processed 600 frames | Detections: 26805 | Unique IDs: 83
+Processed 650 frames | Detections: 28798 | Unique IDs: 93
+Processed 700 frames | Detections: 30601 | Unique IDs: 100
+Processed 750 frames | Detections: 32508 | Unique IDs: 109
+Processed 800 frames | Detections: 34444 | Unique IDs: 115
+Processed 850 frames | Detections: 36294 | Unique IDs: 120
+Processed 900 frames | Detections: 38228 | Unique IDs: 125
+Processed 950 frames | Detections: 40035 | Unique IDs: 131
+Processed 1000 frames | Detections: 41889 | Unique IDs: 135
+Processed 1050 frames | Detections: 43603 | Unique IDs: 140
+Processed 1100 frames | Detections: 45474 | Unique IDs: 145
+Processed 1150 frames | Detections: 47188 | Unique IDs: 150
+Processed 1200 frames | Detections: 48727 | Unique IDs: 153
+Processed 1250 frames | Detections: 50187 | Unique IDs: 158
+Processed 1300 frames | Detections: 51554 | Unique IDs: 164
+Processed 1350 frames | Detections: 52861 | Unique IDs: 170
+Processed 1400 frames | Detections: 54033 | Unique IDs: 174
+Processed 1450 frames | Detections: 55320 | Unique IDs: 177
+Processed 1500 frames | Detections: 56665 | Unique IDs: 184
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40891
+Frames processed     : 1545
+Ground-truth boxes   : 26879
+YOLO detections      : 57866
+Published observations: 20574
+Unique track IDs     : 184
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 15693
+FP                   : 1840
+Ignored predictions  : 3041
+FN                   : 11186
+Precision            : 0.8951
+Recall               : 0.5838
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.5135
+MOTP                 : 0.8232
+IDF1                 : 0.6707
+ID Precision         : 0.8494
+ID Recall            : 0.5541
+ID Switches          : 51
+Fragmentations       : 110
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 123.65 seconds
+Pipeline throughput  : 12.50 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40891_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40891_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40892
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40892
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40892.xml
+FPS                  : 30.0
+Ground-truth boxes   : 36037
+Ignored regions      : 3
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1474 | Unique IDs: 11
+Processed 100 frames | Detections: 2656 | Unique IDs: 17
+Processed 150 frames | Detections: 3993 | Unique IDs: 21
+Processed 200 frames | Detections: 5540 | Unique IDs: 35
+Processed 250 frames | Detections: 7324 | Unique IDs: 38
+Processed 300 frames | Detections: 9239 | Unique IDs: 49
+Processed 350 frames | Detections: 10880 | Unique IDs: 55
+Processed 400 frames | Detections: 12525 | Unique IDs: 62
+Processed 450 frames | Detections: 14325 | Unique IDs: 67
+Processed 500 frames | Detections: 16118 | Unique IDs: 80
+Processed 550 frames | Detections: 17892 | Unique IDs: 88
+Processed 600 frames | Detections: 19601 | Unique IDs: 94
+Processed 650 frames | Detections: 21338 | Unique IDs: 100
+Processed 700 frames | Detections: 23113 | Unique IDs: 108
+Processed 750 frames | Detections: 25073 | Unique IDs: 119
+Processed 800 frames | Detections: 27108 | Unique IDs: 130
+Processed 850 frames | Detections: 28990 | Unique IDs: 140
+Processed 900 frames | Detections: 30469 | Unique IDs: 147
+Processed 950 frames | Detections: 31895 | Unique IDs: 149
+Processed 1000 frames | Detections: 33356 | Unique IDs: 152
+Processed 1050 frames | Detections: 35049 | Unique IDs: 157
+Processed 1100 frames | Detections: 36842 | Unique IDs: 165
+Processed 1150 frames | Detections: 38290 | Unique IDs: 173
+Processed 1200 frames | Detections: 39707 | Unique IDs: 176
+Processed 1250 frames | Detections: 41046 | Unique IDs: 183
+Processed 1300 frames | Detections: 42402 | Unique IDs: 187
+Processed 1350 frames | Detections: 43905 | Unique IDs: 194
+Processed 1400 frames | Detections: 45555 | Unique IDs: 201
+Processed 1450 frames | Detections: 47207 | Unique IDs: 206
+Processed 1500 frames | Detections: 49129 | Unique IDs: 219
+Processed 1550 frames | Detections: 51162 | Unique IDs: 226
+Processed 1600 frames | Detections: 53217 | Unique IDs: 239
+Processed 1650 frames | Detections: 54984 | Unique IDs: 246
+Processed 1700 frames | Detections: 56894 | Unique IDs: 252
+Processed 1750 frames | Detections: 58729 | Unique IDs: 259
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40892
+Frames processed     : 1790
+Ground-truth boxes   : 36037
+YOLO detections      : 60230
+Published observations: 20215
+Unique track IDs     : 264
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 16565
+FP                   : 1447
+Ignored predictions  : 2203
+FN                   : 19472
+Precision            : 0.9197
+Recall               : 0.4597
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4165
+MOTP                 : 0.8238
+IDF1                 : 0.5744
+ID Precision         : 0.8619
+ID Recall            : 0.4308
+ID Switches          : 107
+Fragmentations       : 174
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 140.57 seconds
+Pipeline throughput  : 12.73 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40892_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40892_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40901
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40901
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40901.xml
+FPS                  : 30.0
+Ground-truth boxes   : 10766
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1698 | Unique IDs: 16
+Processed 100 frames | Detections: 3316 | Unique IDs: 24
+Processed 150 frames | Detections: 4929 | Unique IDs: 28
+Processed 200 frames | Detections: 6255 | Unique IDs: 30
+Processed 250 frames | Detections: 7465 | Unique IDs: 34
+Processed 300 frames | Detections: 8730 | Unique IDs: 39
+Processed 350 frames | Detections: 9832 | Unique IDs: 45
+Processed 400 frames | Detections: 11083 | Unique IDs: 50
+Processed 450 frames | Detections: 12371 | Unique IDs: 56
+Processed 500 frames | Detections: 13433 | Unique IDs: 60
+Processed 550 frames | Detections: 14486 | Unique IDs: 65
+Processed 600 frames | Detections: 15390 | Unique IDs: 70
+Processed 650 frames | Detections: 16174 | Unique IDs: 75
+Processed 700 frames | Detections: 17296 | Unique IDs: 79
+Processed 750 frames | Detections: 18385 | Unique IDs: 85
+Processed 800 frames | Detections: 19595 | Unique IDs: 90
+Processed 850 frames | Detections: 20696 | Unique IDs: 94
+Processed 900 frames | Detections: 21698 | Unique IDs: 97
+Processed 950 frames | Detections: 22532 | Unique IDs: 99
+Processed 1000 frames | Detections: 23359 | Unique IDs: 102
+Processed 1050 frames | Detections: 23889 | Unique IDs: 102
+Processed 1100 frames | Detections: 24669 | Unique IDs: 105
+Processed 1150 frames | Detections: 25315 | Unique IDs: 107
+Processed 1200 frames | Detections: 25920 | Unique IDs: 110
+Processed 1250 frames | Detections: 27068 | Unique IDs: 121
+Processed 1300 frames | Detections: 28141 | Unique IDs: 125
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40901
+Frames processed     : 1335
+Ground-truth boxes   : 10766
+YOLO detections      : 28927
+Published observations: 12085
+Unique track IDs     : 127
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 8976
+FP                   : 1830
+Ignored predictions  : 1279
+FN                   : 1790
+Precision            : 0.8306
+Recall               : 0.8337
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6591
+MOTP                 : 0.8702
+IDF1                 : 0.7838
+ID Precision         : 0.7823
+ID Recall            : 0.7852
+ID Switches          : 50
+Fragmentations       : 72
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 106.75 seconds
+Pipeline throughput  : 12.51 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40901_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40901_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40902
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40902
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40902.xml
+FPS                  : 30.0
+Ground-truth boxes   : 9144
+Ignored regions      : 6
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1292 | Unique IDs: 14
+Processed 100 frames | Detections: 2827 | Unique IDs: 29
+Processed 150 frames | Detections: 4308 | Unique IDs: 36
+Processed 200 frames | Detections: 5771 | Unique IDs: 44
+Processed 250 frames | Detections: 7083 | Unique IDs: 50
+Processed 300 frames | Detections: 8458 | Unique IDs: 54
+Processed 350 frames | Detections: 9688 | Unique IDs: 62
+Processed 400 frames | Detections: 11106 | Unique IDs: 71
+Processed 450 frames | Detections: 12559 | Unique IDs: 84
+Processed 500 frames | Detections: 14206 | Unique IDs: 95
+Processed 550 frames | Detections: 15587 | Unique IDs: 100
+Processed 600 frames | Detections: 17175 | Unique IDs: 117
+Processed 650 frames | Detections: 18600 | Unique IDs: 119
+Processed 700 frames | Detections: 20237 | Unique IDs: 128
+Processed 750 frames | Detections: 21814 | Unique IDs: 134
+Processed 800 frames | Detections: 23230 | Unique IDs: 144
+Processed 850 frames | Detections: 24565 | Unique IDs: 152
+Processed 900 frames | Detections: 25988 | Unique IDs: 159
+Processed 950 frames | Detections: 27245 | Unique IDs: 168
+Processed 1000 frames | Detections: 28655 | Unique IDs: 174
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40902
+Frames processed     : 1005
+Ground-truth boxes   : 9144
+YOLO detections      : 28778
+Published observations: 13858
+Unique track IDs     : 174
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 7378
+FP                   : 1656
+Ignored predictions  : 4824
+FN                   : 1766
+Precision            : 0.8167
+Recall               : 0.8069
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6211
+MOTP                 : 0.8406
+IDF1                 : 0.7756
+ID Precision         : 0.7803
+ID Recall            : 0.7709
+ID Switches          : 43
+Fragmentations       : 53
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 81.57 seconds
+Pipeline throughput  : 12.32 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40902_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40902_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40903
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40903
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40903.xml
+FPS                  : 30.0
+Ground-truth boxes   : 21635
+Ignored regions      : 5
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1018 | Unique IDs: 12
+Processed 100 frames | Detections: 2134 | Unique IDs: 19
+Processed 150 frames | Detections: 3291 | Unique IDs: 24
+Processed 200 frames | Detections: 4535 | Unique IDs: 30
+Processed 250 frames | Detections: 5955 | Unique IDs: 36
+Processed 300 frames | Detections: 7421 | Unique IDs: 45
+Processed 350 frames | Detections: 9062 | Unique IDs: 53
+Processed 400 frames | Detections: 10794 | Unique IDs: 61
+Processed 450 frames | Detections: 12598 | Unique IDs: 68
+Processed 500 frames | Detections: 14576 | Unique IDs: 77
+Processed 550 frames | Detections: 16581 | Unique IDs: 85
+Processed 600 frames | Detections: 18581 | Unique IDs: 94
+Processed 650 frames | Detections: 20674 | Unique IDs: 103
+Processed 700 frames | Detections: 22546 | Unique IDs: 111
+Processed 750 frames | Detections: 24326 | Unique IDs: 117
+Processed 800 frames | Detections: 25935 | Unique IDs: 124
+Processed 850 frames | Detections: 27520 | Unique IDs: 130
+Processed 900 frames | Detections: 29232 | Unique IDs: 139
+Processed 950 frames | Detections: 30646 | Unique IDs: 143
+Processed 1000 frames | Detections: 32136 | Unique IDs: 145
+Processed 1050 frames | Detections: 33714 | Unique IDs: 151
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40903
+Frames processed     : 1060
+Ground-truth boxes   : 21635
+YOLO detections      : 34050
+Published observations: 17111
+Unique track IDs     : 152
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 14944
+FP                   : 1437
+Ignored predictions  : 730
+FN                   : 6691
+Precision            : 0.9123
+Recall               : 0.6907
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.6224
+MOTP                 : 0.8266
+IDF1                 : 0.7032
+ID Precision         : 0.8160
+ID Recall            : 0.6178
+ID Switches          : 41
+Fragmentations       : 119
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 85.83 seconds
+Pipeline throughput  : 12.35 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40903_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40903_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40904
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40904
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40904.xml
+FPS                  : 30.0
+Ground-truth boxes   : 11221
+Ignored regions      : 8
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 1715 | Unique IDs: 13
+Processed 100 frames | Detections: 3398 | Unique IDs: 16
+Processed 150 frames | Detections: 5016 | Unique IDs: 25
+Processed 200 frames | Detections: 6797 | Unique IDs: 32
+Processed 250 frames | Detections: 8314 | Unique IDs: 35
+Processed 300 frames | Detections: 10096 | Unique IDs: 40
+Processed 350 frames | Detections: 11905 | Unique IDs: 48
+Processed 400 frames | Detections: 13682 | Unique IDs: 58
+Processed 450 frames | Detections: 15464 | Unique IDs: 60
+Processed 500 frames | Detections: 17083 | Unique IDs: 66
+Processed 550 frames | Detections: 18740 | Unique IDs: 71
+Processed 600 frames | Detections: 20399 | Unique IDs: 77
+Processed 650 frames | Detections: 22086 | Unique IDs: 85
+Processed 700 frames | Detections: 23767 | Unique IDs: 92
+Processed 750 frames | Detections: 25602 | Unique IDs: 101
+Processed 800 frames | Detections: 27246 | Unique IDs: 104
+Processed 850 frames | Detections: 28887 | Unique IDs: 107
+Processed 900 frames | Detections: 30678 | Unique IDs: 110
+Processed 950 frames | Detections: 32375 | Unique IDs: 116
+Processed 1000 frames | Detections: 34236 | Unique IDs: 125
+Processed 1050 frames | Detections: 36350 | Unique IDs: 129
+Processed 1100 frames | Detections: 38433 | Unique IDs: 132
+Processed 1150 frames | Detections: 40616 | Unique IDs: 138
+Processed 1200 frames | Detections: 42771 | Unique IDs: 141
+Processed 1250 frames | Detections: 44838 | Unique IDs: 148
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40904
+Frames processed     : 1270
+Ground-truth boxes   : 11221
+YOLO detections      : 45595
+Published observations: 20192
+Unique track IDs     : 150
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 8248
+FP                   : 3720
+Ignored predictions  : 8224
+FN                   : 2973
+Precision            : 0.6892
+Recall               : 0.7351
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.4017
+MOTP                 : 0.8092
+IDF1                 : 0.6714
+ID Precision         : 0.6504
+ID Recall            : 0.6937
+ID Switches          : 20
+Fragmentations       : 81
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 106.02 seconds
+Pipeline throughput  : 11.98 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40904_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40904_tracking_report.json
+=================================================================
+=================================================================
+TRAFFIC SURVEILLANCE - TRACKING EVALUATION
+=================================================================
+Sequence             : MVI_40905
+Source               : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Images\DETRAC-Images\MVI_40905
+Annotation file      : D:\Documents\traffic_demo\data\ua_detrac\DETRAC-Test-Annotations-XML\DETRAC-Test-Annotations-XML\MVI_40905.xml
+FPS                  : 30.0
+Ground-truth boxes   : 16362
+Ignored regions      : 7
+Matching IoU         : 0.5
+Loading YOLO model: D:\Documents\traffic_demo\yolo11n.pt
+Execution device  : cpu
+FP16 enabled      : False
+YOLO model loaded successfully.
+
+Starting detection and tracking...
+
+Processed 50 frames | Detections: 2039 | Unique IDs: 9
+Processed 100 frames | Detections: 3946 | Unique IDs: 16
+Processed 150 frames | Detections: 5838 | Unique IDs: 20
+Processed 200 frames | Detections: 7639 | Unique IDs: 26
+Processed 250 frames | Detections: 9482 | Unique IDs: 32
+Processed 300 frames | Detections: 11384 | Unique IDs: 38
+Processed 350 frames | Detections: 13276 | Unique IDs: 41
+Processed 400 frames | Detections: 15058 | Unique IDs: 44
+Processed 450 frames | Detections: 16556 | Unique IDs: 48
+Processed 500 frames | Detections: 18032 | Unique IDs: 51
+Processed 550 frames | Detections: 19545 | Unique IDs: 53
+Processed 600 frames | Detections: 20805 | Unique IDs: 58
+Processed 650 frames | Detections: 22151 | Unique IDs: 62
+Processed 700 frames | Detections: 23588 | Unique IDs: 67
+Processed 750 frames | Detections: 25116 | Unique IDs: 76
+Processed 800 frames | Detections: 26607 | Unique IDs: 80
+Processed 850 frames | Detections: 28106 | Unique IDs: 82
+Processed 900 frames | Detections: 29410 | Unique IDs: 85
+Processed 950 frames | Detections: 30969 | Unique IDs: 88
+Processed 1000 frames | Detections: 32387 | Unique IDs: 94
+Processed 1050 frames | Detections: 33791 | Unique IDs: 96
+Processed 1100 frames | Detections: 35319 | Unique IDs: 102
+Processed 1150 frames | Detections: 36749 | Unique IDs: 105
+Processed 1200 frames | Detections: 38225 | Unique IDs: 109
+Processed 1250 frames | Detections: 39633 | Unique IDs: 114
+Processed 1300 frames | Detections: 41045 | Unique IDs: 120
+Processed 1350 frames | Detections: 42196 | Unique IDs: 124
+Processed 1400 frames | Detections: 43180 | Unique IDs: 125
+Processed 1450 frames | Detections: 43957 | Unique IDs: 126
+Processed 1500 frames | Detections: 44900 | Unique IDs: 127
+Processed 1550 frames | Detections: 45811 | Unique IDs: 129
+Processed 1600 frames | Detections: 46876 | Unique IDs: 132
+Processed 1650 frames | Detections: 48229 | Unique IDs: 135
+Processed 1700 frames | Detections: 49542 | Unique IDs: 138
+
+=================================================================
+TRACKING EVALUATION RESULTS
+=================================================================
+Sequence             : MVI_40905
+Frames processed     : 1710
+Ground-truth boxes   : 16362
+YOLO detections      : 49801
+Published observations: 20485
+Unique track IDs     : 139
+
+DETECTION AND TRACKING
+-----------------------------------------------------------------
+TP                   : 12633
+FP                   : 3021
+Ignored predictions  : 4831
+FN                   : 3729
+Precision            : 0.8070
+Recall               : 0.7721
+
+TRACKING QUALITY
+-----------------------------------------------------------------
+MOTA                 : 0.5861
+MOTP                 : 0.8680
+IDF1                 : 0.7616
+ID Precision         : 0.7788
+ID Recall            : 0.7451
+ID Switches          : 23
+Fragmentations       : 86
+
+PERFORMANCE
+-----------------------------------------------------------------
+Processing time      : 140.26 seconds
+Pipeline throughput  : 12.19 FPS
+
+OUTPUT
+-----------------------------------------------------------------
+Predictions          : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40905_tracking_predictions.jsonl
+Evaluation report    : D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\MVI_40905_tracking_report.json
+=================================================================
+
+=================================================================
+TEST SEQUENCES: 40
+=================================================================
+
+[1/40] PROCESSING MVI_39031
+
+[2/40] PROCESSING MVI_39051
+
+[3/40] PROCESSING MVI_39211
+
+[4/40] PROCESSING MVI_39271
+
+[5/40] PROCESSING MVI_39311
+
+[6/40] PROCESSING MVI_39361
+
+[7/40] PROCESSING MVI_39371
+
+[8/40] PROCESSING MVI_39401
+
+[9/40] PROCESSING MVI_39501
+
+[10/40] PROCESSING MVI_39511
+
+[11/40] PROCESSING MVI_40701
+
+[12/40] PROCESSING MVI_40711
+
+[13/40] PROCESSING MVI_40712
+
+[14/40] PROCESSING MVI_40714
+
+[15/40] PROCESSING MVI_40742
+
+[16/40] PROCESSING MVI_40743
+
+[17/40] PROCESSING MVI_40761
+
+[18/40] PROCESSING MVI_40762
+
+[19/40] PROCESSING MVI_40763
+
+[20/40] PROCESSING MVI_40771
+
+[21/40] PROCESSING MVI_40772
+
+[22/40] PROCESSING MVI_40773
+
+[23/40] PROCESSING MVI_40774
+
+[24/40] PROCESSING MVI_40775
+
+[25/40] PROCESSING MVI_40792
+
+[26/40] PROCESSING MVI_40793
+
+[27/40] PROCESSING MVI_40851
+
+[28/40] PROCESSING MVI_40852
+
+[29/40] PROCESSING MVI_40853
+
+[30/40] PROCESSING MVI_40854
+
+[31/40] PROCESSING MVI_40855
+
+[32/40] PROCESSING MVI_40863
+
+[33/40] PROCESSING MVI_40864
+
+[34/40] PROCESSING MVI_40891
+
+[35/40] PROCESSING MVI_40892
+
+[36/40] PROCESSING MVI_40901
+
+[37/40] PROCESSING MVI_40902
+
+[38/40] PROCESSING MVI_40903
+
+[39/40] PROCESSING MVI_40904
+
+[40/40] PROCESSING MVI_40905
+
+TEST AGGREGATE
+Sequences       : 40
+Frames          : 56167
+MOTA            : 0.5590
+MOTP            : 0.8385
+IDF1            : 0.6897
+Aggregate report: D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d\tracking\test\test_aggregate_report.json
+UA-DETRAC order: tracking first, then detection.
+CPU-only execution is enforced to avoid CUDA VRAM exhaustion.
+Unique output directory: D:\Documents\traffic_demo\benchmark_evaluation\ua_detrac\run_20261127T220910Z_9bbd454d
+Detection evaluation failed; tracking output is retained: ModuleNotFoundError: No module named 'evaluation'

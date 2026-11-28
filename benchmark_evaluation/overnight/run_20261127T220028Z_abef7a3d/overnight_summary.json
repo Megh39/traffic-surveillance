@@ -1,0 +1,40 @@
+{
+  "order": [
+    "VeRi",
+    "UA-DETRAC",
+    "FANVID"
+  ],
+  "records": [
+    {
+      "name": "VeRi",
+      "command": [
+        "D:\\Documents\\traffic_demo\\.venv\\Scripts\\python.exe",
+        "D:\\Documents\\traffic_demo\\scripts\\evaluate_veri_consolidated.py"
+      ],
+      "return_code": 0,
+      "log": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\overnight\\run_20261127T220028Z_abef7a3d\\01_veri.log"
+    },
+    {
+      "name": "UA-DETRAC",
+      "command": [
+        "D:\\Documents\\traffic_demo\\.venv\\Scripts\\python.exe",
+        "D:\\Documents\\traffic_demo\\scripts\\evaluate_ua_detrac_consolidated.py",
+        "--split",
+        "test"
+      ],
+      "return_code": 1,
+      "log": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\overnight\\run_20261127T220028Z_abef7a3d\\02_ua_detrac.log"
+    },
+    {
+      "name": "FANVID",
+      "command": [
+        "D:\\Documents\\traffic_demo\\.venv\\Scripts\\python.exe",
+        "D:\\Documents\\traffic_demo\\scripts\\evaluate_fanvid_consolidated.py"
+      ],
+      "return_code": 1,
+      "log": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\overnight\\run_20261127T220028Z_abef7a3d\\03_fanvid.log"
+    }
+  ],
+  "overall_status": "completed_with_failures",
+  "log_directory": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\overnight\\run_20261127T220028Z_abef7a3d"
+}

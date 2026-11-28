@@ -1,0 +1,24 @@
+model:
+  weights: yolo11n.pt
+  device: cpu
+  half: false
+inference:
+  image_size: 640
+  confidence_threshold: 0.1
+  publish_confidence_threshold: 0.3
+  iou_threshold: 0.45
+  class_agnostic_nms: false
+classes:
+  vehicle_class_ids:
+  - 2
+  - 3
+  - 5
+  - 7
+  taxonomy:
+  - car
+  - van
+  - bus
+  - truck
+  - two_wheeler
+  - three_wheeler
+  - other

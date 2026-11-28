@@ -1,0 +1,48 @@
+{
+  "dataset": "IURS_NPD",
+  "split": "test",
+  "images_evaluated": 20,
+  "images_directory": "D:\\Documents\\traffic_demo\\data\\iurs_npd\\test",
+  "annotations": "D:\\Documents\\traffic_demo\\data\\processed_npds\\test\\_annotations.coco.json",
+  "model": {
+    "type": "huggingface",
+    "repo": "Koushim/yolov8-license-plate-detection",
+    "filename": "best.pt",
+    "cached_weights_path": "D:\\huggingface_cache\\hub\\models--Koushim--yolov8-license-plate-detection\\snapshots\\9aaa5cd490abe0c165882ba87f4f62658ab54d01\\best.pt"
+  },
+  "confidence_threshold": 0.4,
+  "nms_iou": 0.5,
+  "image_size": 640,
+  "max_detections_per_image": 100,
+  "device": "cpu",
+  "protocol": "Custom project protocol: aggregate precision/recall/F1 at IoU 0.25, 0.50, 0.75; greedy one-to-one matching per image. Not asserted as dataset-owner official protocol.",
+  "metrics": {
+    "0.25": {
+      "iou_threshold": 0.25,
+      "tp": 5,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.23809523809523808,
+      "f1": 0.3846153846153846
+    },
+    "0.5": {
+      "iou_threshold": 0.5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.23809523809523808,
+      "f1": 0.3846153846153846
+    },
+    "0.75": {
+      "iou_threshold": 0.75,
+      "tp": 2,
+      "fp": 3,
+      "fn": 19,
+      "precision": 0.4,
+      "recall": 0.09523809523809523,
+      "f1": 0.15384615384615385
+    }
+  }
+}

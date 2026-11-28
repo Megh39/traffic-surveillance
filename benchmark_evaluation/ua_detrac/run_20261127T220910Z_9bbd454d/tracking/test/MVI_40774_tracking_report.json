@@ -1,0 +1,41 @@
+{
+    "sequence": "MVI_40774",
+    "model": "yolo11n.pt",
+    "fps": 30.0,
+    "confidence_threshold": 0.05,
+    "nms_iou_threshold": 0.5,
+    "matching_iou_threshold": 0.5,
+    "frames_processed": 950,
+    "total_ground_truth_detections": 4895,
+    "total_yolo_detections": 20226,
+    "published_track_observations": 7281,
+    "unique_published_track_ids": 45,
+    "association_statistics": {
+        "matched_tracks": 8772,
+        "unmatched_tracks": 1980,
+        "unmatched_detections": 11454
+    },
+    "processing_time_seconds": 75.54101400000218,
+    "pipeline_throughput_fps": 12.575949801255945,
+    "metrics": {
+        "true_positives": 4628,
+        "false_positives": 1314,
+        "false_negatives": 267,
+        "ground_truth_detections": 4895,
+        "prediction_detections": 5942,
+        "ignored_predictions": 1339,
+        "identity_switches": 1,
+        "fragmentations": 11,
+        "id_true_positives": 4464,
+        "id_false_positives": 1478,
+        "id_false_negatives": 431,
+        "precision": 0.7788623359138337,
+        "recall": 0.9454545454545454,
+        "mota": 0.6768130745658836,
+        "motp": 0.8719006154635731,
+        "id_precision": 0.7512622012790307,
+        "id_recall": 0.9119509703779367,
+        "idf1": 0.8238442373350559
+    },
+    "prediction_file": "MVI_40774_tracking_predictions.jsonl"
+}

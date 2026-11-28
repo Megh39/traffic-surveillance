@@ -5,12 +5,13 @@ import json
 import time
 
 import requests
+from scripts.evaluation_output import create_run_directory
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 VIDEO_DIR = PROJECT_ROOT / "data" / "FANVID" / "videos"
-RESULTS_DIR = PROJECT_ROOT / "data" / "FANVID" / "results"
+# RESULTS_DIR = PROJECT_ROOT / "data" / "FANVID" / "results"
 
 API_URL = "http://127.0.0.1:8000"
 
@@ -22,7 +23,7 @@ SUPPORTED_EXTENSIONS = {
     ".m4v",
 }
 
-RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+# RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def write_csv(path, rows, fieldnames):
@@ -37,7 +38,7 @@ def main():
         raise FileNotFoundError(
             f"Video folder not found: {VIDEO_DIR}"
         )
-
+    results_dir = create_run_directory("FANVID")
     videos = sorted(
         path
         for path in VIDEO_DIR.rglob("*")
@@ -50,7 +51,7 @@ def main():
         return
 
     print(f"Found {len(videos)} videos.")
-    print(f"Results folder: {RESULTS_DIR}")
+    print(f"Results folder: {results_dir}")
 
     # Check API connection before starting.
     health = requests.get(
@@ -151,7 +152,7 @@ def main():
 
             # Save the complete API response for this video.
             safe_name = video_path.stem
-            json_path = RESULTS_DIR / f"{safe_name}_{run_id}.json"
+            json_path = results_dir / f"{safe_name}_{run_id}.json"
 
             with json_path.open(
                 "w",
@@ -219,13 +220,13 @@ def main():
     ]
 
     write_csv(
-        RESULTS_DIR / "fanvid_summary.csv",
+        results_dir / "fanvid_summary.csv",
         summary_rows,
         summary_fields,
     )
 
     write_csv(
-        RESULTS_DIR / "fanvid_plates.csv",
+        results_dir / "fanvid_plates.csv",
         plate_rows,
         plate_fields,
     )
@@ -241,8 +242,8 @@ def main():
     print("FANVID evaluation finished.")
     print(f"Completed videos: {completed}")
     print(f"Failed videos: {failed}")
-    print(f"Summary: {RESULTS_DIR / 'fanvid_summary.csv'}")
-    print(f"Plate results: {RESULTS_DIR / 'fanvid_plates.csv'}")
+    print(f"Summary: {results_dir / 'fanvid_summary.csv'}")
+    print(f"Plate results: {results_dir / 'fanvid_plates.csv'}")
 
 
 if __name__ == "__main__":

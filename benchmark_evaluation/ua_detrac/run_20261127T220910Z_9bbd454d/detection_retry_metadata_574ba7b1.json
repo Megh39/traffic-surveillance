@@ -1,0 +1,55 @@
+{
+  "dataset": "UA-DETRAC",
+  "split": "test",
+  "device_policy": "CPU enforced",
+  "tracker_command": [
+    "D:\\Documents\\traffic_demo\\.venv\\Scripts\\python.exe",
+    "-m",
+    "scripts.evaluate_tracker_dataset",
+    "--split",
+    "test",
+    "--output-dir",
+    "D:\\Documents\\traffic_demo\\benchmark_evaluation\\ua_detrac\\run_20261127T220910Z_9bbd454d\\tracking",
+    "--camera-config",
+    "D:\\Documents\\traffic_demo\\config\\camera_mvi20011.yaml",
+    "--detector-config",
+    "D:\\Documents\\traffic_demo\\benchmark_evaluation\\ua_detrac\\run_20261127T220910Z_9bbd454d\\detector_cpu_detection_retry.yaml",
+    "--tracker-config",
+    "D:\\Documents\\traffic_demo\\config\\tracker.yaml",
+    "--matching-iou",
+    "0.5",
+    "--no-resume",
+    "--confidence",
+    "0.05",
+    "--nms-iou",
+    "0.5"
+  ],
+  "tracker_return_code": 0,
+  "tracking_skipped": true,
+  "tracking_started_utc": "2026-11-28T04:50:59.391627+00:00",
+  "detection_started_utc": "2026-11-28T04:50:59.393636+00:00",
+  "detection_result": {
+    "report": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\ua_detrac\\run_20261127T220910Z_9bbd454d\\detection\\detection_test_report.json",
+    "sequences": 40,
+    "metrics": {
+      "0.5": {
+        "true_positives": 562152,
+        "false_positives": 346296,
+        "false_negatives": 78844,
+        "precision": 0.6188048187678327,
+        "recall": 0.8769976723723705
+      },
+      "0.7": {
+        "true_positives": 501315,
+        "false_positives": 399652,
+        "false_negatives": 139681,
+        "precision": 0.5564188255507694,
+        "recall": 0.7820875637289468
+      }
+    }
+  },
+  "detection_error": null,
+  "git_revision": "aad1420e92c2146fb5dc023316aac8f4729aa0bd",
+  "detector_config_sha256": "853c76c1c3978c5bfa7d85986268810b6606c5111457e3dc7f7203e1a1cb3bfc",
+  "run_directory": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\ua_detrac\\run_20261127T220910Z_9bbd454d"
+}

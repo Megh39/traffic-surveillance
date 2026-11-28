@@ -1,0 +1,13 @@
+{
+  "dataset": "FANVID",
+  "pipeline": "Video processing + clip-level target plate exact-text comparison",
+  "device_configured": "cpu",
+  "started_utc": "2026-11-27T23:30:16.908419+00:00",
+  "finished_utc": "2026-11-27T23:30:18.860877+00:00",
+  "status": "failed",
+  "error": "HTTPError: 401 Client Error: Unauthorized for url: http://127.0.0.1:8000/health",
+  "git_revision": "aad1420e92c2146fb5dc023316aac8f4729aa0bd",
+  "detector_config_sha256": "853c76c1c3978c5bfa7d85986268810b6606c5111457e3dc7f7203e1a1cb3bfc",
+  "output_directory": "D:\\Documents\\traffic_demo\\benchmark_evaluation\\fanvid\\run_20261127T233007Z_d3063632",
+  "evaluation_caveat": "Ground-truth metric is clip-level exact text presence in any OCR track; it is not spatially associated per-frame/per-vehicle OCR accuracy."
+}
